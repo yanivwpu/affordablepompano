@@ -4,6 +4,7 @@ import HubSectionShell from "@/components/hub/HubSectionShell";
 import Link from "next/link";
 import { directoryListingGridClass } from "@/lib/hubLayout";
 import { sortListings, type DirectoryListing } from "@/lib/directory";
+import type { ReactNode } from "react";
 
 type HubDirectorySectionProps = {
   listings: DirectoryListing[];
@@ -18,6 +19,8 @@ type HubDirectorySectionProps = {
   includeFeatured?: boolean;
   filterLabel?: string;
   clearFilterHref?: string;
+  /** Specialty chips or other filters rendered under the header */
+  filterNav?: ReactNode;
 };
 
 export default function HubDirectorySection({
@@ -32,13 +35,14 @@ export default function HubDirectorySection({
   includeFeatured = false,
   filterLabel,
   clearFilterHref,
+  filterNav,
 }: HubDirectorySectionProps) {
   const visible = sortListings(listings).filter(
     (l) => includeFeatured || l.plan !== "featured",
   );
   const showFilterBar = Boolean(filterLabel && clearFilterHref);
 
-  if (visible.length === 0 && !showFilterBar) return null;
+  if (visible.length === 0 && !showFilterBar && !filterNav) return null;
 
   return (
     <HubSectionShell id={id} variant="directory">
@@ -49,7 +53,7 @@ export default function HubDirectorySection({
       />
 
       {showFilterBar && (
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-sm border border-teal/20 bg-teal/5 px-4 py-3">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-sm border border-teal/20 bg-teal/5 px-4 py-3">
           <p className="text-sm text-navy/75">
             Showing{" "}
             <span className="font-semibold text-navy">{filterLabel}</span>
@@ -62,6 +66,8 @@ export default function HubDirectorySection({
           </Link>
         </div>
       )}
+
+      {filterNav}
 
       {visible.length === 0 ? (
         <aside className="rounded-sm border border-dashed border-sand-dark/50 bg-cream/60 px-6 py-12 text-center">

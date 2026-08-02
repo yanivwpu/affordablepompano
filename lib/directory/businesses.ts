@@ -2,11 +2,7 @@ import { businessCategories as categoryDefinitions } from "./categories";
 import type { DirectoryListing } from "./types";
 
 /** Re-export shared category taxonomy for hub pages and filters */
-export const businessCategories = categoryDefinitions.map((cat) => ({
-  id: cat.id,
-  title: cat.title,
-  description: cat.description,
-}));
+export const businessCategories = categoryDefinitions;
 
 export type BusinessCategoryId = (typeof businessCategories)[number]["id"];
 
@@ -59,12 +55,9 @@ export const businessListings: DirectoryListing[] = [
     name: "SoFlo Living Media",
     type: "business",
     category: "Photography",
-    categoryId: "photographers",
-    categoryIds: [
-      "photographers",
-      "real-estate-photography",
-      "drone-photography",
-    ],
+    categoryId: "photography",
+    categoryIds: ["photography"],
+    specialtyIds: ["real-estate", "drone"],
     tags: [
       "Photography",
       "Real Estate Photography",

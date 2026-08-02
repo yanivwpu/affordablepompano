@@ -70,10 +70,12 @@ export type DirectoryListing = {
   type: DirectoryType;
   /** Primary display category label */
   category: string;
-  /** Primary category filter key */
+  /** Primary parent category filter key */
   categoryId: string;
-  /** Additional category/tag keys for multi-category listings */
+  /** Additional parent category keys for multi-category listings */
   categoryIds?: string[];
+  /** Specialty / subcategory ids scoped to the parent category */
+  specialtyIds?: string[];
   tags?: string[];
   amenities?: string[];
   plan: ListingPlan;

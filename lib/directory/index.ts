@@ -23,15 +23,23 @@ export type {
   ListingPromotion,
   ListingReview,
 } from "./types";
-export type { DirectoryCategory } from "./categories";
+export type { DirectoryCategory, DirectorySpecialty } from "./categories";
 export { businessCategories, businessListings } from "./businesses";
 export {
   businessCategories as businessCategoryDefinitions,
+  businessCategoryAliases,
   excursionCategories,
   getCategoriesForType,
   getCategoryById,
+  getParentCategoriesForType,
+  getSpecialtyById,
   restaurantCategories,
 } from "./categories";
+export {
+  businessCategoryFilterHref,
+  filterBusinessListings,
+  resolveBusinessDirectoryFilter,
+} from "./categoryFilter";
 export { excursionListings } from "./excursions";
 export { restaurantListings } from "./restaurants";
 export { resolveListingSponsorship, sponsorBadgeLabel } from "./sponsorship";

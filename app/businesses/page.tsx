@@ -3,6 +3,7 @@ import HubCategoryGrid from "@/components/hub/HubCategoryGrid";
 import HubDirectorySection from "@/components/hub/HubDirectorySection";
 import HubFeaturedSection from "@/components/hub/HubFeaturedSection";
 import HubGuidesSection from "@/components/hub/HubGuidesSection";
+import SpecialtyFilterNav from "@/components/hub/SpecialtyFilterNav";
 import ImagePageHero from "@/components/ImagePageHero";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import PillarIntro from "@/components/PillarIntro";
@@ -11,8 +12,12 @@ import {
   getCategoriesForType,
   getListingsByCategory,
   getListingsByType,
+  sortListings,
 } from "@/lib/directory";
-import { resolveCategoryFilterParam } from "@/lib/directory/categoryFilter";
+import {
+  filterBusinessListings,
+  resolveBusinessDirectoryFilter,
+} from "@/lib/directory/categoryFilter";
 import { guides } from "@/lib/guides";
 import { businessesPillar, pillarGuideCards } from "@/lib/guides/pillarContent";
 import { businessesPillarEditorial } from "@/lib/guides/pillarEditorial";
@@ -27,8 +32,6 @@ const businessCategoryNav = getCategoriesForType("business").filter((cat) =>
   businessesPillar.directoryCategoryIds.includes(cat.id),
 );
 
-const businessCategoryIds = businessCategoryNav.map((cat) => cat.id);
-
 const allBusinessListings = getListingsByType("business");
 
 const businessGuideCards = dedupeGuideCardImages(
@@ -42,24 +45,31 @@ const populatedBusinessCategoryIds = new Set(
 );
 
 type BusinessesPageProps = {
-  searchParams: Promise<{ category?: string | string[] }>;
+  searchParams: Promise<{
+    category?: string | string[];
+    specialty?: string | string[];
+  }>;
 };
 
 export default async function BusinessesPage({
   searchParams,
 }: BusinessesPageProps) {
   const params = await searchParams;
-  const selectedCategoryId = resolveCategoryFilterParam(
-    params.category,
-    businessCategoryIds,
+  const filter = resolveBusinessDirectoryFilter(params);
+  const selectedCategory = filter.category;
+  const selectedSpecialty = filter.specialty;
+
+  const directoryListings = sortListings(
+    filterBusinessListings(allBusinessListings, filter),
   );
-  const selectedCategory = selectedCategoryId
-    ? businessCategoryNav.find((cat) => cat.id === selectedCategoryId)
+
+  const filterLabel = selectedCategory
+    ? selectedSpecialty
+      ? `${selectedCategory.title} · ${selectedSpecialty.shortLabel}`
+      : selectedCategory.title
     : undefined;
 
-  const directoryListings = selectedCategoryId
-    ? getListingsByCategory("business", selectedCategoryId)
-    : allBusinessListings;
+  const specialties = selectedCategory?.specialties ?? [];
 
   return (
     <>
@@ -88,7 +98,7 @@ export default async function BusinessesPage({
 
       <PillarIntro editorial={businessesPillarEditorial} mode="teaser" />
 
-      {!selectedCategoryId && (
+      {!filter.categoryId && (
         <HubFeaturedSection
           listings={allBusinessListings}
           id="featured-listings"
@@ -114,9 +124,7 @@ export default async function BusinessesPage({
         id="business-directory"
         eyebrow="Full Directory"
         title={
-          selectedCategory
-            ? `${selectedCategory.title}`
-            : "Business Directory"
+          selectedCategory ? selectedCategory.title : "Business Directory"
         }
         description={
           selectedCategory
@@ -124,13 +132,24 @@ export default async function BusinessesPage({
             : "Every partner listing in our Pompano Beach business directory — browse profiles and contact details by category."
         }
         advertisePackageId={businessesPillar.advertisePackageId}
-        includeFeatured={Boolean(selectedCategoryId)}
-        filterLabel={selectedCategory?.title}
+        includeFeatured={Boolean(filter.categoryId)}
+        filterLabel={filterLabel}
         clearFilterHref="/businesses#business-directory"
         emptyLabel={
-          selectedCategory
-            ? `No listings in ${selectedCategory.title} yet.`
-            : "Directory listings appear here as partners join."
+          selectedSpecialty
+            ? `No listings in ${selectedCategory?.title} → ${selectedSpecialty.title} yet.`
+            : selectedCategory
+              ? `No listings in ${selectedCategory.title} yet.`
+              : "Directory listings appear here as partners join."
+        }
+        filterNav={
+          selectedCategory && specialties.length > 0 ? (
+            <SpecialtyFilterNav
+              categoryId={selectedCategory.id}
+              specialties={specialties}
+              selectedSpecialtyId={filter.specialtyId}
+            />
+          ) : undefined
         }
       />
 

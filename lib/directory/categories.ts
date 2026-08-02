@@ -1,5 +1,12 @@
 import type { DirectoryType } from "./types";
 
+export type DirectorySpecialty = {
+  id: string;
+  title: string;
+  /** Compact label for specialty filter chips */
+  shortLabel: string;
+};
+
 export type DirectoryCategory = {
   id: string;
   title: string;
@@ -7,6 +14,8 @@ export type DirectoryCategory = {
   type: DirectoryType;
   /** Anchor on hub page or filter key */
   hubAnchor?: string;
+  /** Sub-filters shown only after the parent category is selected */
+  specialties?: DirectorySpecialty[];
 };
 
 export const restaurantCategories: DirectoryCategory[] = [
@@ -26,13 +35,59 @@ export const restaurantCategories: DirectoryCategory[] = [
 ];
 
 export const businessCategories: DirectoryCategory[] = [
-  { id: "real-estate", type: "business", title: "Real Estate", description: "Agents, brokers, and relocation specialists." },
+  {
+    id: "real-estate",
+    type: "business",
+    title: "Real Estate",
+    description: "Agents, brokers, and relocation specialists.",
+    specialties: [
+      { id: "buyers-agents", title: "Buyer’s Agents", shortLabel: "Buyers" },
+      { id: "listing-agents", title: "Listing Agents", shortLabel: "Listings" },
+      { id: "luxury", title: "Luxury Real Estate", shortLabel: "Luxury" },
+      { id: "property-management", title: "Property Management", shortLabel: "Property Mgmt" },
+      { id: "investors", title: "Investor Services", shortLabel: "Investors" },
+    ],
+  },
   { id: "mortgage", type: "business", title: "Mortgage & Lending", description: "Purchase, refinance, and snowbird financing." },
   { id: "title", type: "business", title: "Title Companies", description: "Closing and title services for Broward transactions." },
-  { id: "insurance", type: "business", title: "Insurance", description: "Home, flood, auto, and commercial coverage." },
-  { id: "attorneys", type: "business", title: "Attorneys", description: "Real estate, estate, and business law." },
+  {
+    id: "insurance",
+    type: "business",
+    title: "Insurance",
+    description: "Home, flood, auto, and commercial coverage.",
+    specialties: [
+      { id: "home", title: "Home Insurance", shortLabel: "Home" },
+      { id: "flood", title: "Flood Insurance", shortLabel: "Flood" },
+      { id: "auto", title: "Auto Insurance", shortLabel: "Auto" },
+      { id: "commercial", title: "Commercial Insurance", shortLabel: "Commercial" },
+    ],
+  },
+  {
+    id: "attorneys",
+    type: "business",
+    title: "Attorneys",
+    description: "Real estate, estate, family, business, and immigration law.",
+    specialties: [
+      { id: "real-estate", title: "Real Estate Attorney", shortLabel: "Real Estate" },
+      { id: "civil", title: "Civil Attorney", shortLabel: "Civil" },
+      { id: "family", title: "Family Attorney", shortLabel: "Family" },
+      { id: "business", title: "Business Attorney", shortLabel: "Business" },
+      { id: "estate-planning", title: "Estate Planning Attorney", shortLabel: "Estate Planning" },
+      { id: "immigration", title: "Immigration Attorney", shortLabel: "Immigration" },
+    ],
+  },
   { id: "inspectors", type: "business", title: "Home Inspectors", description: "Buyers, sellers, and wind-mitigation inspections." },
-  { id: "contractors", type: "business", title: "General Contractors", description: "Remodeling, additions, and hurricane hardening." },
+  {
+    id: "contractors",
+    type: "business",
+    title: "General Contractors",
+    description: "Remodeling, additions, and hurricane hardening.",
+    specialties: [
+      { id: "remodeling", title: "Remodeling", shortLabel: "Remodeling" },
+      { id: "additions", title: "Home Additions", shortLabel: "Additions" },
+      { id: "hurricane", title: "Hurricane Hardening", shortLabel: "Hurricane" },
+    ],
+  },
   { id: "roofing", type: "business", title: "Roofing", description: "Roof repair, replacement, and storm prep." },
   { id: "plumbing", type: "business", title: "Plumbing", description: "Residential and commercial plumbing services." },
   { id: "electricians", type: "business", title: "Electricians", description: "Electrical repair, panels, and EV chargers." },
@@ -40,16 +95,49 @@ export const businessCategories: DirectoryCategory[] = [
   { id: "landscaping", type: "business", title: "Landscaping", description: "Lawns, irrigation, and tropical landscaping." },
   { id: "pool-services", type: "business", title: "Pool Services", description: "Pool cleaning, repair, and resurfacing." },
   { id: "pest-control", type: "business", title: "Pest Control", description: "Termite, rodent, and lawn pest treatments." },
-  { id: "photographers", type: "business", title: "Photography", description: "Real estate, portrait, event, and commercial photography." },
-  { id: "real-estate-photography", type: "business", title: "Real Estate Photography", description: "Listing photography, property videos, and marketing media." },
-  { id: "drone-photography", type: "business", title: "Drone Photography", description: "FAA-certified aerial photography and videography." },
-  { id: "medical", type: "business", title: "Medical", description: "Primary care and specialty clinics." },
+  {
+    id: "photography",
+    type: "business",
+    title: "Photography",
+    description: "Real estate, drone, portrait, event, and commercial photography.",
+    specialties: [
+      { id: "real-estate", title: "Real Estate Photography", shortLabel: "Real Estate" },
+      { id: "drone", title: "Drone Photography", shortLabel: "Drone" },
+      { id: "portrait", title: "Portrait Photography", shortLabel: "Portrait" },
+      { id: "events", title: "Event Photography", shortLabel: "Events" },
+      { id: "commercial", title: "Commercial Photography", shortLabel: "Commercial" },
+    ],
+  },
+  {
+    id: "medical",
+    type: "business",
+    title: "Medical",
+    description: "Primary care and specialty clinics.",
+    specialties: [
+      { id: "primary-care", title: "Primary Care", shortLabel: "Primary Care" },
+      { id: "urgent-care", title: "Urgent Care", shortLabel: "Urgent Care" },
+      { id: "specialists", title: "Specialists", shortLabel: "Specialists" },
+    ],
+  },
   { id: "dentists", type: "business", title: "Dentists", description: "General and cosmetic dentistry." },
   { id: "veterinarians", type: "business", title: "Veterinarians", description: "Pet care and emergency vet services." },
   { id: "auto-repair", type: "business", title: "Auto Repair", description: "Mechanics, tires, and auto detailing." },
   { id: "fitness", type: "business", title: "Fitness & Gyms", description: "Gyms, studios, and personal training." },
   { id: "services", type: "business", title: "Local Services", description: "Accountants, cleaners, and everyday pros." },
 ];
+
+/** Legacy query/category ids → canonical parent (+ optional specialty). */
+export const businessCategoryAliases: Record<
+  string,
+  { categoryId: string; specialtyId?: string }
+> = {
+  photographers: { categoryId: "photography" },
+  "real-estate-photography": {
+    categoryId: "photography",
+    specialtyId: "real-estate",
+  },
+  "drone-photography": { categoryId: "photography", specialtyId: "drone" },
+};
 
 export const excursionCategories: DirectoryCategory[] = [
   { id: "fishing-charters", type: "excursion", title: "Fishing Charters", description: "Reef, drift, and deep-sea charters." },
@@ -74,9 +162,23 @@ export function getCategoriesForType(type: DirectoryType): DirectoryCategory[] {
   return businessCategories;
 }
 
+/** Parent categories only — used for large hub browse cards. */
+export function getParentCategoriesForType(
+  type: DirectoryType,
+): DirectoryCategory[] {
+  return getCategoriesForType(type);
+}
+
 export function getCategoryById(
   type: DirectoryType,
   categoryId: string,
 ): DirectoryCategory | undefined {
   return getCategoriesForType(type).find((c) => c.id === categoryId);
+}
+
+export function getSpecialtyById(
+  category: DirectoryCategory,
+  specialtyId: string,
+): DirectorySpecialty | undefined {
+  return category.specialties?.find((s) => s.id === specialtyId);
 }
