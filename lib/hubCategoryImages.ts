@@ -1,5 +1,6 @@
 import { foodImages } from "@/lib/foodImages";
 import type { DirectoryCategory, DirectoryType } from "@/lib/directory";
+import { businessCategoryFilterHref } from "@/lib/directory/categoryFilter";
 
 export type CategoryImage = { src: string; alt: string };
 
@@ -287,7 +288,7 @@ export function getHubCategoryHref(
   }
 
   if (type === "business" && options?.populatedOnly && options.hasListings) {
-    return `#category-${categoryId}`;
+    return businessCategoryFilterHref(categoryId);
   }
 
   if (type === "restaurant") {

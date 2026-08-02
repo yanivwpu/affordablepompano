@@ -1,6 +1,5 @@
 import Breadcrumbs from "@/components/Breadcrumbs";
 import HubCategoryGrid from "@/components/hub/HubCategoryGrid";
-import HubCategoryListingsSection from "@/components/hub/HubCategoryListingsSection";
 import HubDirectorySection from "@/components/hub/HubDirectorySection";
 import HubFeaturedSection from "@/components/hub/HubFeaturedSection";
 import HubGuidesSection from "@/components/hub/HubGuidesSection";
@@ -10,9 +9,10 @@ import PillarIntro from "@/components/PillarIntro";
 import { hubSectionSpacing } from "@/lib/hubLayout";
 import {
   getCategoriesForType,
-  getHubListings,
   getListingsByCategory,
+  getListingsByType,
 } from "@/lib/directory";
+import { resolveCategoryFilterParam } from "@/lib/directory/categoryFilter";
 import { guides } from "@/lib/guides";
 import { businessesPillar, pillarGuideCards } from "@/lib/guides/pillarContent";
 import { businessesPillarEditorial } from "@/lib/guides/pillarEditorial";
@@ -27,10 +27,9 @@ const businessCategoryNav = getCategoriesForType("business").filter((cat) =>
   businessesPillar.directoryCategoryIds.includes(cat.id),
 );
 
-const businessListings = getHubListings(
-  businessesPillar.directoryType,
-  businessesPillar.directoryCategoryIds,
-);
+const businessCategoryIds = businessCategoryNav.map((cat) => cat.id);
+
+const allBusinessListings = getListingsByType("business");
 
 const businessGuideCards = dedupeGuideCardImages(
   pillarGuideCards(guides, businessesPillar.guides),
@@ -42,7 +41,26 @@ const populatedBusinessCategoryIds = new Set(
     .map((cat) => cat.id),
 );
 
-export default function BusinessesPage() {
+type BusinessesPageProps = {
+  searchParams: Promise<{ category?: string | string[] }>;
+};
+
+export default async function BusinessesPage({
+  searchParams,
+}: BusinessesPageProps) {
+  const params = await searchParams;
+  const selectedCategoryId = resolveCategoryFilterParam(
+    params.category,
+    businessCategoryIds,
+  );
+  const selectedCategory = selectedCategoryId
+    ? businessCategoryNav.find((cat) => cat.id === selectedCategoryId)
+    : undefined;
+
+  const directoryListings = selectedCategoryId
+    ? getListingsByCategory("business", selectedCategoryId)
+    : allBusinessListings;
+
   return (
     <>
       <div className="border-b border-sand-dark/40 bg-cream py-4">
@@ -70,15 +88,17 @@ export default function BusinessesPage() {
 
       <PillarIntro editorial={businessesPillarEditorial} mode="teaser" />
 
-      <HubFeaturedSection
-        listings={businessListings}
-        id="featured-listings"
-        eyebrow="Premium Picks"
-        title="Featured Local Businesses"
-        description="Vetted partners with dedicated profile pages, direct contact links, and clear sponsorship labels."
-        advertisePackageId={businessesPillar.advertisePackageId}
-        advertiseCtaLabel={businessesPillar.advertiseCtaLabel}
-      />
+      {!selectedCategoryId && (
+        <HubFeaturedSection
+          listings={allBusinessListings}
+          id="featured-listings"
+          eyebrow="Premium Picks"
+          title="Featured Local Businesses"
+          description="Vetted partners with dedicated profile pages, direct contact links, and clear sponsorship labels."
+          advertisePackageId={businessesPillar.advertisePackageId}
+          advertiseCtaLabel={businessesPillar.advertiseCtaLabel}
+        />
+      )}
 
       <HubCategoryGrid
         type="business"
@@ -89,18 +109,29 @@ export default function BusinessesPage() {
         populatedCategoryIds={populatedBusinessCategoryIds}
       />
 
-      <HubCategoryListingsSection
-        type="business"
-        categories={businessCategoryNav}
-      />
-
       <HubDirectorySection
-        listings={businessListings}
+        listings={directoryListings}
         id="business-directory"
         eyebrow="Full Directory"
-        title="Business Directory"
-        description="Every partner listing in our Pompano Beach business directory — browse profiles and contact details by category."
+        title={
+          selectedCategory
+            ? `${selectedCategory.title}`
+            : "Business Directory"
+        }
+        description={
+          selectedCategory
+            ? selectedCategory.description
+            : "Every partner listing in our Pompano Beach business directory — browse profiles and contact details by category."
+        }
         advertisePackageId={businessesPillar.advertisePackageId}
+        includeFeatured={Boolean(selectedCategoryId)}
+        filterLabel={selectedCategory?.title}
+        clearFilterHref="/businesses#business-directory"
+        emptyLabel={
+          selectedCategory
+            ? `No listings in ${selectedCategory.title} yet.`
+            : "Directory listings appear here as partners join."
+        }
       />
 
       <HubGuidesSection

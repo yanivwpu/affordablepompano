@@ -14,6 +14,10 @@ type HubDirectorySectionProps = {
   id?: string;
   showActions?: boolean;
   emptyLabel?: string;
+  /** When true, featured partners stay in this grid (used for filtered views). */
+  includeFeatured?: boolean;
+  filterLabel?: string;
+  clearFilterHref?: string;
 };
 
 export default function HubDirectorySection({
@@ -25,10 +29,16 @@ export default function HubDirectorySection({
   id = "directory-listings",
   showActions = false,
   emptyLabel = "Directory listings appear here as partners join.",
+  includeFeatured = false,
+  filterLabel,
+  clearFilterHref,
 }: HubDirectorySectionProps) {
-  const standard = sortListings(listings).filter((l) => l.plan !== "featured");
+  const visible = sortListings(listings).filter(
+    (l) => includeFeatured || l.plan !== "featured",
+  );
+  const showFilterBar = Boolean(filterLabel && clearFilterHref);
 
-  if (standard.length === 0) return null;
+  if (visible.length === 0 && !showFilterBar) return null;
 
   return (
     <HubSectionShell id={id} variant="directory">
@@ -38,15 +48,36 @@ export default function HubDirectorySection({
         description={description}
       />
 
-      <div className={directoryListingGridClass()}>
-        {standard.map((listing) => (
-          <DirectoryListingCard
-            key={listing.id}
-            listing={listing}
-            showActions={showActions}
-          />
-        ))}
-      </div>
+      {showFilterBar && (
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 rounded-sm border border-teal/20 bg-teal/5 px-4 py-3">
+          <p className="text-sm text-navy/75">
+            Showing{" "}
+            <span className="font-semibold text-navy">{filterLabel}</span>
+          </p>
+          <Link
+            href={clearFilterHref!}
+            className="text-sm font-semibold text-teal transition-colors hover:text-teal-light"
+          >
+            Clear filter
+          </Link>
+        </div>
+      )}
+
+      {visible.length === 0 ? (
+        <aside className="rounded-sm border border-dashed border-sand-dark/50 bg-cream/60 px-6 py-12 text-center">
+          <p className="text-sm leading-relaxed text-navy/60">{emptyLabel}</p>
+        </aside>
+      ) : (
+        <div className={directoryListingGridClass()}>
+          {visible.map((listing) => (
+            <DirectoryListingCard
+              key={listing.id}
+              listing={listing}
+              showActions={showActions}
+            />
+          ))}
+        </div>
+      )}
 
       <p className="mt-10 text-center">
         <Link
