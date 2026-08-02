@@ -22,6 +22,11 @@ const nextConfig: NextConfig = {
         destination: "/food",
         permanent: true,
       },
+      {
+        source: "/excursions-excursions",
+        destination: "/excursions",
+        permanent: true,
+      },
     ];
   },
 };

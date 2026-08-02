@@ -97,19 +97,30 @@ export function getListingActions(listing: DirectoryListing): ListingAction[] {
       actions.push({ key: "maps", href: mapsUrl, label: "Directions" });
     }
   } else if (listing.type === "business") {
+    const bookingUrl = getUsableUrl(listing.bookingUrl);
+
+    if (bookingUrl) {
+      actions.push({
+        key: "booking",
+        href: bookingUrl,
+        label: listing.primaryCtaLabel ?? "Book Now",
+        primary: true,
+      });
+    }
+
     if (websiteUrl) {
       actions.push({
         key: "website",
         href: websiteUrl,
         label: "Visit Website",
-        primary: true,
+        primary: !bookingUrl,
       });
     } else if (contactUrl) {
       actions.push({
         key: "contact",
         href: contactUrl,
         label: listing.primaryCtaLabel ?? "Contact",
-        primary: true,
+        primary: !bookingUrl,
       });
     }
 

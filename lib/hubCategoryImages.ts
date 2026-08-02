@@ -168,6 +168,14 @@ const BUSINESS_IMAGES: Record<string, CategoryImage> = {
     "photographers.jpg",
     "Professional photographer with camera equipment",
   ),
+  "real-estate-photography": localBusinessImage(
+    "photographers.jpg",
+    "Real estate photographer capturing a property listing",
+  ),
+  "drone-photography": localBusinessImage(
+    "photographers.jpg",
+    "Aerial drone photography over South Florida",
+  ),
   medical: localBusinessImage(
     "medical.jpg",
     "Medical professionals in a modern clinic",

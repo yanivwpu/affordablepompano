@@ -3,7 +3,11 @@ import DirectoryListingSchema from "@/components/DirectoryListingSchema";
 import ListingActionButtons from "@/components/ListingActionButtons";
 import ListingCardImage from "@/components/ListingCardImage";
 import { getRelatedListings, type DirectoryListing } from "@/lib/directory";
-import { getEmailAddress, getUsableUrl } from "@/lib/directory/listingLinks";
+import {
+  getEmailAddress,
+  getUsableUrl,
+  getWebsiteUrl,
+} from "@/lib/directory/listingLinks";
 import { resolveListingImagePresentation } from "@/lib/directory/listingImage";
 import { SPONSORSHIP_INQUIRY_EMAIL } from "@/lib/advertise";
 import Link from "next/link";
@@ -175,6 +179,21 @@ export default function DirectoryListingDetail({
                           className="text-teal hover:text-teal-light"
                         >
                           {getEmailAddress(listing.email)}
+                        </a>
+                      </dd>
+                    </div>
+                  )}
+                  {getWebsiteUrl(listing) && (
+                    <div>
+                      <dt className="font-semibold text-navy">Website</dt>
+                      <dd className="mt-1">
+                        <a
+                          href={getWebsiteUrl(listing)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-teal hover:text-teal-light break-all"
+                        >
+                          {getWebsiteUrl(listing)?.replace(/^https?:\/\//, "")}
                         </a>
                       </dd>
                     </div>

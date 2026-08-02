@@ -54,6 +54,50 @@ export const businessListings: DirectoryListing[] = [
       "Meet Sorty Mejia, a luxury South Florida Realtor helping buyers, sellers, landlords, tenants, and investors with real estate sales, property management, renovations, and strategic guidance.",
   },
   {
+    id: "soflo-living-media",
+    slug: "soflo-living-media",
+    name: "SoFlo Living Media",
+    type: "business",
+    category: "Photography",
+    categoryId: "photographers",
+    categoryIds: [
+      "photographers",
+      "real-estate-photography",
+      "drone-photography",
+    ],
+    tags: [
+      "Photography",
+      "Real Estate Photography",
+      "Drone Photography",
+      "Property Videos",
+      "Jojo Amicone",
+      "South Florida",
+    ],
+    plan: "standard",
+    shortDescription:
+      "SoFlo Living Media helps real estate professionals showcase their listings with stunning visual content. From professional real estate photography and cinematic property videos to FAA-certified drone photography and videography, Jojo Amicone delivers high-quality media that helps properties stand out and attract more buyers.",
+    fullDescription:
+      "Jojo Amicone is the owner and lead photographer of SoFlo Living Media. She helps real estate professionals elevate their marketing through high-quality visual content that creates captivating imagery, attracts buyers, and helps properties stand out in today's competitive market.\n\nHer services include professional real estate photography, cinematic property videos, and FAA-certified drone photography and videography. Known for her creativity, attention to detail, quick turnaround times, and dependable service, Jojo is committed to delivering an exceptional experience on every project.\n\nPassionate about building relationships within the local community and collaborating with fellow professionals, Jojo believes great photography is about more than beautiful images—it's about preserving memories, elevating brands, and telling stories that matter.",
+    image: "/images/businesses/jojo-amicone-soflo-living-media.png",
+    imageAlt:
+      "Jojo Amicone, owner and lead photographer of SoFlo Living Media, holding a professional camera",
+    imagePresentation: "portrait",
+    phone: "(561) 696-2073",
+    email: "jojo@soflolivingmedia.com",
+    websiteUrl: "https://soflolivingmedia.com",
+    bookingUrl:
+      "https://portal.spiro.media/order/sflm/soflo-living-media-order-page",
+    primaryCtaLabel: "Book a Shoot",
+    primaryCtaUrl:
+      "https://portal.spiro.media/order/sflm/soflo-living-media-order-page",
+    serviceArea: "Pompano Beach & South Florida",
+    isSponsored: true,
+    meta: ["Jojo Amicone", "Real Estate & Drone Photography"],
+    seoTitle: "SoFlo Living Media | Affordable Pompano",
+    seoDescription:
+      "Book Jojo Amicone of SoFlo Living Media for real estate photography, cinematic property videos, and FAA-certified drone photography in Pompano Beach and South Florida.",
+  },
+  {
     id: "atlantic-title-pompano",
     slug: "atlantic-title-pompano",
     name: "Atlantic Title & Closing",
