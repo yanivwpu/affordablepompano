@@ -34,11 +34,6 @@ const homesBusinessListings = getHubListings(
   homesPillar.directoryCategoryIds,
 );
 
-/** Featured on Homes hub only — exclude Sorty (still featured on /businesses). */
-const homesFeaturedBusinessListings = homesBusinessListings.filter(
-  (listing) => listing.id !== "sorty-mejia-luxury-realtor",
-);
-
 const homesGuideCards = dedupeGuideCardImages(
   pillarGuideCards(guides, homesPillar.guides),
 );
@@ -104,7 +99,7 @@ export default function HomesPage() {
       <FeaturedLocalRealtor />
 
       <HubFeaturedSection
-        listings={homesFeaturedBusinessListings}
+        listings={homesBusinessListings}
         id="featured-listings"
         eyebrow="Trusted Pros"
         title="Featured Local Businesses"

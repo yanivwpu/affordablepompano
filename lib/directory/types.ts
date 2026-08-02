@@ -79,8 +79,14 @@ export type DirectoryListing = {
   tags?: string[];
   amenities?: string[];
   plan: ListingPlan;
+  /** Optional featured-card headline (falls back to name) */
+  headline?: string;
   shortDescription: string;
   fullDescription: string;
+  /** Show a Contact CTA alongside website/booking actions */
+  enableContactCta?: boolean;
+  /** Show a Share action on cards and detail pages */
+  enableShareCta?: boolean;
   image: string;
   imageAlt: string;
   logo?: string;

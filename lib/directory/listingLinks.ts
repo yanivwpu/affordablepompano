@@ -11,6 +11,9 @@ export function isPlaceholderUrl(url?: string | null): boolean {
 
   if (url.startsWith("tel:")) return false;
 
+  // Internal site paths are always usable
+  if (url.startsWith("/")) return false;
+
   try {
     const { hostname } = new URL(url);
     const host = hostname.toLowerCase();

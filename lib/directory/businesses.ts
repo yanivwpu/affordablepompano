@@ -9,6 +9,55 @@ export type BusinessCategoryId = (typeof businessCategories)[number]["id"];
 /** Paid local business directory listings */
 export const businessListings: DirectoryListing[] = [
   {
+    id: "affordable-pompano",
+    slug: "affordable-pompano",
+    name: "Affordable Pompano",
+    type: "business",
+    category: "Local Guide",
+    categoryId: "real-estate",
+    categoryIds: ["real-estate", "services"],
+    tags: [
+      "Local Guide",
+      "Business Directory",
+      "Real Estate",
+      "Community Resource",
+      "Yaniv Haramati",
+      "Pompano Beach",
+    ],
+    plan: "featured",
+    sponsorTier: "featured",
+    sponsorLabel: "Featured Business",
+    featuredRank: 1,
+    headline: "Your Local Guide to Pompano Beach",
+    shortDescription:
+      "Affordable Pompano helps residents and visitors discover trusted local businesses, homes for sale and rent, restaurants, attractions, local guides, and community resources—all in one place. Our mission is to support local businesses while making it easier to explore everything Pompano Beach has to offer.",
+    fullDescription:
+      "Affordable Pompano helps residents and visitors discover trusted local businesses, homes for sale and rent, restaurants, attractions, local guides, and community resources—all in one place.\n\nOur mission is to support local businesses while making it easier to explore everything Pompano Beach has to offer—from neighborhood guidance and dining picks to things to do and the local pros who keep the community running.",
+    image: "/logo/downloads/with-background/logo-stacked-cream-bg.png",
+    imageAlt: "Affordable Pompano logo — your local guide to Pompano Beach",
+    logo: "/logo/downloads/transparent/icon-wave-sun-512.png",
+    logoAlt: "Affordable Pompano",
+    email: "hello@affordablepompano.com",
+    websiteUrl: "https://affordablepompano.com",
+    primaryCtaLabel: "Visit Website",
+    primaryCtaUrl: "https://affordablepompano.com",
+    secondaryCtaLabel: "Contact",
+    secondaryCtaUrl: "/contact",
+    enableContactCta: true,
+    enableShareCta: true,
+    serviceArea: "Pompano Beach & South Florida",
+    isSponsored: true,
+    meta: [
+      "Local Guide",
+      "Business Directory",
+      "Real Estate",
+      "Community Resource",
+    ],
+    seoTitle: "Affordable Pompano | Local Guide to Pompano Beach",
+    seoDescription:
+      "Your local guide to Pompano Beach — discover trusted businesses, homes, restaurants, attractions, and community resources in one place.",
+  },
+  {
     id: "sorty-mejia-luxury-realtor",
     slug: "sorty-mejia-luxury-realtor",
     name: "Sorty Mejia Luxury Realtor",
@@ -16,6 +65,13 @@ export const businessListings: DirectoryListing[] = [
     category: "Real Estate",
     categoryId: "real-estate",
     categoryIds: ["real-estate"],
+    specialtyIds: [
+      "luxury",
+      "buyers-agents",
+      "listing-agents",
+      "property-management",
+      "investors",
+    ],
     tags: [
       "Luxury real estate",
       "Buyers",
@@ -27,10 +83,7 @@ export const businessListings: DirectoryListing[] = [
       "Tenants",
       "South Florida",
     ],
-    plan: "featured",
-    sponsorTier: "featured",
-    sponsorLabel: "Featured Business",
-    featuredRank: 1,
+    plan: "standard",
     shortDescription:
       "Luxury South Florida Realtor helping buyers, sellers, tenants, landlords, and investors with sales, property management, renovations, and strategic real estate guidance.",
     fullDescription:

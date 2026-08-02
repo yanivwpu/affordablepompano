@@ -147,9 +147,13 @@ function SpotlightFeaturedListingCard({
 
         <h3 className="font-display mt-2.5 text-2xl font-medium leading-snug text-navy sm:text-[1.65rem]">
           <Link href={listingHref} className="transition-colors hover:text-teal">
-            {listing.name}
+            {listing.headline ?? listing.name}
           </Link>
         </h3>
+
+        {listing.headline && (
+          <p className="mt-1 text-sm font-semibold text-navy/55">{listing.name}</p>
+        )}
 
         {listing.address && (
           <p className="mt-1.5 text-sm text-navy/50">{listing.address}</p>
@@ -239,9 +243,13 @@ function FeaturedListingCard({
 
           <h3 className="font-display mt-2 text-xl font-medium leading-snug text-navy sm:text-2xl">
             <Link href={listingHref} className="transition-colors hover:text-teal">
-              {listing.name}
+              {listing.headline ?? listing.name}
             </Link>
           </h3>
+
+          {listing.headline && (
+            <p className="mt-1 text-sm font-semibold text-navy/55">{listing.name}</p>
+          )}
 
           {rating && (
             <p className="mt-1 text-xs text-navy/55">{rating}</p>
@@ -351,8 +359,12 @@ function PremiumVerticalListingCard({
           )}
 
           <h3 className="font-display mt-2 text-xl font-medium leading-snug text-navy transition-colors group-hover:text-teal sm:text-[1.35rem]">
-            {listing.name}
+            {listing.headline ?? listing.name}
           </h3>
+
+          {listing.headline && (
+            <p className="mt-1 text-xs font-semibold text-navy/55">{listing.name}</p>
+          )}
 
           {listing.address && (
             <p className="mt-1 text-xs text-navy/50">{listing.address}</p>

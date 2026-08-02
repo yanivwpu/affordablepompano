@@ -13,6 +13,8 @@ export type ListingAction = {
   href: string;
   label: string;
   primary?: boolean;
+  /** Client-handled action (e.g. Web Share) instead of navigation */
+  behavior?: "link" | "share";
 };
 
 export function getExcursionBookingUrl(
@@ -98,6 +100,8 @@ export function getListingActions(listing: DirectoryListing): ListingAction[] {
     }
   } else if (listing.type === "business") {
     const bookingUrl = getUsableUrl(listing.bookingUrl);
+    const contactHref =
+      getUsableUrl(listing.secondaryCtaUrl) ?? getContactUrl(listing);
 
     if (bookingUrl) {
       actions.push({
@@ -115,17 +119,34 @@ export function getListingActions(listing: DirectoryListing): ListingAction[] {
         label: "Visit Website",
         primary: !bookingUrl,
       });
-    } else if (contactUrl) {
+    } else if (contactHref && !listing.enableContactCta) {
       actions.push({
         key: "contact",
-        href: contactUrl,
+        href: contactHref,
         label: listing.primaryCtaLabel ?? "Contact",
         primary: !bookingUrl,
       });
     }
 
-    if (phoneHref) {
+    if (listing.enableContactCta && contactHref) {
+      actions.push({
+        key: "contact",
+        href: contactHref,
+        label: listing.secondaryCtaLabel ?? "Contact",
+      });
+    }
+
+    if (phoneHref && !listing.enableContactCta) {
       actions.push({ key: "phone", href: phoneHref, label: "Call" });
+    }
+
+    if (listing.enableShareCta) {
+      actions.push({
+        key: "share",
+        href: "#share",
+        label: "Share",
+        behavior: "share",
+      });
     }
   }
 

@@ -104,8 +104,13 @@ export default function DirectoryListingDetail({
               )}
             </div>
             <h1 className="font-display mt-3 text-3xl font-medium leading-tight text-cream sm:text-4xl md:text-5xl">
-              {listing.name}
+              {listing.headline ?? listing.name}
             </h1>
+            {listing.headline && (
+              <p className="mt-2 text-sm font-semibold uppercase tracking-[0.16em] text-cream/75">
+                {listing.name}
+              </p>
+            )}
             <p className="mt-3 max-w-2xl text-base leading-relaxed text-cream/85 sm:text-lg">
               {listing.shortDescription}
             </p>
@@ -210,6 +215,7 @@ export default function DirectoryListingDetail({
                   <ListingActionButtons listing={listing} />
 
                   {listing.type !== "business" &&
+                    !listing.enableContactCta &&
                     getUsableUrl(listing.secondaryCtaUrl) &&
                     listing.secondaryCtaLabel && (
                     <a
