@@ -5,20 +5,26 @@ import {
   getAdvertisePackageLabel,
   isValidAdvertisePackageId,
   resolvePackageId,
-  SPONSORSHIP_INQUIRY_EMAIL,
 } from "@/lib/advertise";
-import { MAILTO_COMPLETION_HINT } from "@/lib/navigation";
+import { HoneypotField, submitInquiry } from "@/lib/inquiries/client";
+import { INQUIRY_ERROR_MESSAGE } from "@/lib/inquiries/types";
 import { FormEvent, useEffect, useState } from "react";
 
+const emptyForm = {
+  name: "",
+  business: "",
+  email: "",
+  package: "",
+  message: "",
+  website: "",
+};
+
 export default function AdvertiseContactForm() {
-  const [mailtoOpened, setMailtoOpened] = useState(false);
-  const [form, setForm] = useState({
-    name: "",
-    business: "",
-    email: "",
-    package: "",
-    message: "",
-  });
+  const [form, setForm] = useState(emptyForm);
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">(
+    "idle",
+  );
+  const [feedback, setFeedback] = useState("");
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -28,8 +34,12 @@ export default function AdvertiseContactForm() {
     }
   }, []);
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (status === "submitting") return;
+
+    setStatus("submitting");
+    setFeedback("");
 
     const packageLabel =
       form.package === "custom"
@@ -38,60 +48,59 @@ export default function AdvertiseContactForm() {
           ? getAdvertisePackageLabel(form.package)
           : "Not specified";
 
-    const subject = encodeURIComponent(
-      `Listing Inquiry — ${form.business || form.name}`,
-    );
-    const body = encodeURIComponent(
-      [
-        "Listing inquiry from AffordablePompano.com",
-        "",
-        `Name: ${form.name}`,
-        `Business name: ${form.business}`,
-        `Email: ${form.email}`,
-        `Selected package: ${packageLabel}`,
-        "",
-        "Business details / message:",
-        form.message.trim() || "(none)",
-        "",
-        `Page URL: ${typeof window !== "undefined" ? window.location.href : ""}`,
-      ].join("\n"),
-    );
+    const result = await submitInquiry({
+      type: "advertise",
+      name: form.name,
+      businessName: form.business,
+      email: form.email,
+      package: packageLabel,
+      message: form.message,
+      pageUrl: typeof window !== "undefined" ? window.location.href : "",
+      website: form.website,
+    });
 
-    window.location.href = `mailto:${SPONSORSHIP_INQUIRY_EMAIL}?subject=${subject}&body=${body}`;
-    setMailtoOpened(true);
+    if (!result.ok) {
+      setStatus("error");
+      setFeedback(result.error || INQUIRY_ERROR_MESSAGE);
+      return;
+    }
+
+    setForm(emptyForm);
+    setStatus("success");
+    setFeedback(result.message);
   }
 
   const inputClass =
     "mt-1.5 w-full rounded-sm border border-sand-dark bg-cream px-4 py-3 text-sm text-navy focus:border-teal focus:outline-none focus:ring-1 focus:ring-teal";
+  const submitting = status === "submitting";
 
   return (
     <div className="space-y-5">
-      {mailtoOpened && (
+      {status === "success" && feedback && (
         <div
           role="status"
           className="rounded-sm border border-teal/30 bg-teal/10 px-5 py-4"
         >
-          <p className="font-display text-lg text-navy">
-            Your email app should open next
-          </p>
-          <p className="mt-2 text-sm leading-relaxed text-navy/75">
-            {MAILTO_COMPLETION_HINT} Your listing inquiry is not delivered until
-            you press Send in your email application.
-          </p>
-          <p className="mt-2 text-xs text-navy/55">
-            If nothing opened, email{" "}
-            <a
-              href={`mailto:${SPONSORSHIP_INQUIRY_EMAIL}`}
-              className="font-medium text-teal hover:text-teal-light"
-            >
-              {SPONSORSHIP_INQUIRY_EMAIL}
-            </a>{" "}
-            directly.
-          </p>
+          <p className="text-sm leading-relaxed text-navy/80">{feedback}</p>
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="space-y-5">
+      {status === "error" && feedback && (
+        <div
+          role="alert"
+          className="rounded-sm border border-coral/30 bg-coral/10 px-5 py-4"
+        >
+          <p className="text-sm leading-relaxed text-navy/80">{feedback}</p>
+        </div>
+      )}
+
+      <form onSubmit={handleSubmit} className="relative space-y-5">
+        <HoneypotField
+          id="advertise-website"
+          value={form.website}
+          onChange={(website) => setForm({ ...form, website })}
+        />
+
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
             <label htmlFor="name" className="block text-sm font-medium text-navy">
@@ -101,6 +110,7 @@ export default function AdvertiseContactForm() {
               id="name"
               type="text"
               required
+              disabled={submitting}
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
               className={inputClass}
@@ -118,6 +128,7 @@ export default function AdvertiseContactForm() {
               id="business"
               type="text"
               required
+              disabled={submitting}
               value={form.business}
               onChange={(e) => setForm({ ...form, business: e.target.value })}
               className={inputClass}
@@ -134,6 +145,7 @@ export default function AdvertiseContactForm() {
             id="email"
             type="email"
             required
+            disabled={submitting}
             value={form.email}
             onChange={(e) => setForm({ ...form, email: e.target.value })}
             className={inputClass}
@@ -151,6 +163,7 @@ export default function AdvertiseContactForm() {
           <select
             id="package"
             required
+            disabled={submitting}
             value={form.package}
             onChange={(e) => setForm({ ...form, package: e.target.value })}
             className={inputClass}
@@ -175,6 +188,7 @@ export default function AdvertiseContactForm() {
           <textarea
             id="message"
             rows={4}
+            disabled={submitting}
             value={form.message}
             onChange={(e) => setForm({ ...form, message: e.target.value })}
             className={inputClass}
@@ -182,28 +196,13 @@ export default function AdvertiseContactForm() {
           />
         </div>
 
-        <p className="text-xs leading-relaxed text-navy/55">
-          Submitting opens your email application with a message addressed to{" "}
-          {SPONSORSHIP_INQUIRY_EMAIL}. You still need to press Send to complete
-          your inquiry.
-        </p>
-
         <button
           type="submit"
-          className="inline-flex w-full items-center justify-center rounded-sm bg-coral px-6 py-3.5 text-sm font-bold tracking-wide text-cream shadow-sm transition-colors hover:bg-coral-light sm:w-auto"
+          disabled={submitting}
+          className="inline-flex w-full items-center justify-center rounded-sm bg-coral px-6 py-3.5 text-sm font-bold tracking-wide text-cream shadow-sm transition-colors hover:bg-coral-light disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
         >
-          Open Email to Apply
+          {submitting ? "Sending..." : "Apply for Listing"}
         </button>
-
-        <p className="text-xs text-navy/50">
-          Inquiries go to{" "}
-          <a
-            href={`mailto:${SPONSORSHIP_INQUIRY_EMAIL}`}
-            className="font-medium text-teal hover:text-teal-light"
-          >
-            {SPONSORSHIP_INQUIRY_EMAIL}
-          </a>
-        </p>
       </form>
     </div>
   );
