@@ -1,3 +1,5 @@
+import { CONTACT_EMAIL } from "@/lib/navigation";
+
 const unsplash = (id: string, w = 800) =>
   `https://images.unsplash.com/${id}?w=${w}&q=85&auto=format&fit=crop`;
 
@@ -173,7 +175,7 @@ export const images = {
   turquoiseWaterAlt: "Crystal-clear turquoise Atlantic in Miami Beach, Florida",
 } as const;
 
-export const REALTOR_EMAIL = "hello@affordablepompano.com";
+export const REALTOR_EMAIL = CONTACT_EMAIL;
 
 export const REALTOR_PHONE = "(954) 513-8408";
 

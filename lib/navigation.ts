@@ -22,3 +22,7 @@ export const CONTENT_PLACEHOLDER =
 export const CONTACT_EMAIL = "hello@affordablepompano.com";
 
 export const ADVERTISE_EMAIL = CONTACT_EMAIL;
+
+/** Honest copy for temporary mailto-based inquiry forms */
+export const MAILTO_COMPLETION_HINT =
+  "Your email application will open with your request prepared. Please press Send to complete your inquiry.";

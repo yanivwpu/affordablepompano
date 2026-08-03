@@ -1,4 +1,6 @@
-export const SPONSORSHIP_INQUIRY_EMAIL = "hello@affordablepompano.com";
+import { CONTACT_EMAIL } from "@/lib/navigation";
+
+export const SPONSORSHIP_INQUIRY_EMAIL = CONTACT_EMAIL;
 
 export type VisibilityPackage = {
   id: string;
