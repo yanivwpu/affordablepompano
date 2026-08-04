@@ -7,10 +7,17 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "export-brand": "node scripts/export-brand-assets.mjs"
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "export-brand": "node scripts/export-brand-assets.mjs",
+    "db:migrate-intake": "node scripts/migrate-intake.mjs",
+    "db:migrate-onboarding": "node scripts/migrate-onboarding.mjs"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.1.0",
     "@next/third-parties": "^16.2.9",
+    "bcryptjs": "^3.0.3",
+    "cloudinary": "^2.10.0",
     "next": "16.2.9",
     "react": "19.2.4",
     "react-dom": "19.2.4",
@@ -19,15 +26,18 @@
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/postcss": "^4",
+    "@types/bcryptjs": "^2.4.6",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "dotenv": "^17.4.2",
     "eslint": "^9",
     "eslint-config-next": "16.2.9",
     "playwright": "^1.61.1",
     "sharp": "^0.35.2",
     "tailwindcss": "^4",
     "to-ico": "^1.1.5",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^4.1.10"
   }
 }
