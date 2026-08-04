@@ -69,7 +69,7 @@ export const pageSeo = {
   advertise: {
     title: "Get Featured in Affordable Pompano Beach | Local Listings",
     description:
-      "Get discovered by locals, visitors, and home buyers in Pompano Beach. Business listings from $29/month, featured placement, homepage spotlight, and category leader packages.",
+      "Choose a visibility package for Pompano Beach — business listings from $29/month, featured placement, homepage spotlight, and category leader packages. Secure checkout, then complete onboarding.",
     path: "/advertise",
     image: images.pompanoPier,
     imageAlt: images.pompanoPierAlt,

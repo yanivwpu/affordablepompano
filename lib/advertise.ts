@@ -83,7 +83,7 @@ export const featuredRealtorPackage: VisibilityPackage = {
     "Lead-generation CTA",
     "Great for buyers, sellers, investors, and relocation traffic",
   ],
-  ctaLabel: "Reserve Realtor Feature",
+  ctaLabel: "Become a Featured Realtor",
   note: "Limited availability",
   variant: "realtor",
 };
@@ -101,7 +101,7 @@ export const categoryLeaderPackage: VisibilityPackage = {
     "Best for serious local businesses",
   ],
   ctaLabel: "Become Category Leader",
-  note: "Only 1 per category",
+  note: "Subject to category availability and final approval.",
   variant: "premium",
 };
 

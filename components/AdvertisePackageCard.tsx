@@ -1,5 +1,10 @@
-import Link from "next/link";
+import PackageCheckoutButton from "@/components/PackageCheckoutButton";
+import {
+  getPackageCheckoutConfig,
+  type PackageCheckoutConfig,
+} from "@/lib/advertise/checkout";
 import type { VisibilityPackage } from "@/lib/advertise";
+import Link from "next/link";
 
 type VisibilityPackageCardProps = {
   pkg: VisibilityPackage;
@@ -19,8 +24,18 @@ function cardShellClass(pkg: VisibilityPackage): string {
   return "border-sand-dark/60 bg-cream";
 }
 
-export function VisibilityPackageCard({ pkg, compact = false }: VisibilityPackageCardProps) {
+function resolveCheckout(pkg: VisibilityPackage): PackageCheckoutConfig | null {
+  return getPackageCheckoutConfig(pkg.id);
+}
+
+export function VisibilityPackageCard({
+  pkg,
+  compact = false,
+}: VisibilityPackageCardProps) {
   const padding = compact ? "p-4 sm:p-5" : "p-5 sm:p-6";
+  const checkout = resolveCheckout(pkg);
+  const availabilityNote =
+    checkout?.availabilityNote ?? pkg.note ?? undefined;
 
   return (
     <article
@@ -45,7 +60,9 @@ export function VisibilityPackageCard({ pkg, compact = false }: VisibilityPackag
             <div className="flex items-baseline justify-end gap-1">
               <span className="font-display text-3xl text-coral">{pkg.price}</span>
               {pkg.priceNote && (
-                <span className="text-[11px] font-medium text-navy/50">{pkg.priceNote}</span>
+                <span className="text-[11px] font-medium text-navy/50">
+                  {pkg.priceNote}
+                </span>
               )}
             </div>
             <span className="text-xs font-medium text-navy/50">{pkg.period}</span>
@@ -69,22 +86,30 @@ export function VisibilityPackageCard({ pkg, compact = false }: VisibilityPackag
           ))}
         </ul>
 
-        {pkg.note && (
-          <p className="mt-3 text-xs font-medium text-teal">{pkg.note}</p>
-        )}
+        {availabilityNote ? (
+          <p className="mt-3 text-xs font-medium text-teal">{availabilityNote}</p>
+        ) : null}
 
-        <Link
-          href={`/advertise?package=${pkg.id}#contact`}
-          className="mt-4 inline-flex w-full items-center justify-center rounded-sm bg-coral px-4 py-2.5 text-sm font-bold tracking-wide text-cream shadow-sm transition-colors hover:bg-coral-light"
-        >
-          {pkg.ctaLabel}
-        </Link>
+        <div className="mt-4">
+          {checkout ? (
+            <PackageCheckoutButton config={checkout} />
+          ) : (
+            <Link
+              href="/contact"
+              className="inline-flex w-full items-center justify-center rounded-sm border border-sand-dark/60 bg-sand/40 px-4 py-2.5 text-sm font-semibold text-navy/70"
+            >
+              Contact us
+            </Link>
+          )}
+        </div>
       </div>
     </article>
   );
 }
 
 export function NewsletterSpotlightCard({ pkg }: VisibilityPackageCardProps) {
+  const checkout = resolveCheckout(pkg);
+
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-sm border border-sand-dark/60 bg-sand/30 shadow-sm">
       <div className="flex flex-1 flex-col p-5 sm:flex-row sm:items-center sm:gap-8 sm:p-6">
@@ -102,24 +127,35 @@ export function NewsletterSpotlightCard({ pkg }: VisibilityPackageCardProps) {
                 key={perk}
                 className="flex items-center gap-2 text-sm text-navy/70"
               >
-                <span className="h-1 w-1 shrink-0 rounded-full bg-teal" aria-hidden="true" />
+                <span
+                  className="h-1 w-1 shrink-0 rounded-full bg-teal"
+                  aria-hidden="true"
+                />
                 {perk}
               </li>
             ))}
           </ul>
         </div>
 
-        <div className="mt-5 flex shrink-0 flex-col items-stretch sm:mt-0 sm:w-44">
+        <div className="mt-5 flex shrink-0 flex-col items-stretch sm:mt-0 sm:w-48">
           <div className="text-center sm:text-right">
             <span className="font-display text-3xl text-coral">{pkg.price}</span>
-            <span className="ml-1 text-xs font-medium text-navy/50">{pkg.period}</span>
+            <span className="ml-1 text-xs font-medium text-navy/50">
+              {pkg.period}
+            </span>
           </div>
-          <Link
-            href={`/advertise?package=${pkg.id}#contact`}
-            className="mt-3 inline-flex items-center justify-center rounded-sm border-2 border-teal/30 bg-cream px-4 py-2.5 text-sm font-semibold text-teal transition-colors hover:border-teal hover:bg-teal hover:text-cream"
-          >
-            {pkg.ctaLabel}
-          </Link>
+          <div className="mt-3">
+            {checkout ? (
+              <PackageCheckoutButton config={checkout} variant="outline" />
+            ) : (
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center rounded-sm border border-sand-dark/60 px-4 py-2.5 text-sm font-semibold text-navy/70"
+              >
+                Contact us
+              </Link>
+            )}
+          </div>
         </div>
       </div>
     </article>

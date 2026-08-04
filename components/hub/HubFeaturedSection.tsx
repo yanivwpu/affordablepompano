@@ -43,7 +43,7 @@ export default function HubFeaturedSection({
             directory.
           </p>
           <Link
-            href={`/advertise?package=${advertisePackageId}#contact`}
+            href={`/advertise?package=${advertisePackageId}#packages`}
             className="mt-5 inline-flex items-center justify-center rounded-sm bg-teal px-5 py-2.5 text-sm font-semibold text-cream transition-colors hover:bg-teal-light"
           >
             {advertiseCtaLabel}
@@ -64,7 +64,7 @@ export default function HubFeaturedSection({
           </div>
           <p className="mt-10 text-center">
             <Link
-              href={`/advertise?package=${advertisePackageId}#contact`}
+              href={`/advertise?package=${advertisePackageId}#packages`}
               className="inline-flex items-center justify-center rounded-sm border border-teal/30 bg-cream px-6 py-2.5 text-sm font-semibold text-teal transition-colors hover:border-teal hover:bg-teal hover:text-cream"
             >
               {advertiseCtaLabel}

@@ -122,7 +122,7 @@ export default function DirectoryListingDetail({
             <p className="text-xs text-navy/60">
               Sample directory listing —{" "}
               <Link
-                href={`/advertise?package=${claimPackageId}#contact`}
+                href={`/advertise?package=${claimPackageId}#packages`}
                 className="font-semibold text-teal hover:text-teal-light"
               >
                 claim this placement
@@ -256,7 +256,7 @@ export default function DirectoryListingDetail({
                   Pompano.
                 </p>
                 <Link
-                  href={`/advertise?package=${claimPackageId}#contact`}
+                  href={`/advertise?package=${claimPackageId}#packages`}
                   className="mt-4 inline-flex items-center justify-center rounded-sm bg-teal px-4 py-2.5 text-sm font-semibold text-cream hover:bg-teal-light"
                 >
                   Advertise With Us

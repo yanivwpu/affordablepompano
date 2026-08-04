@@ -87,7 +87,7 @@ export default function HubDirectorySection({
 
       <p className="mt-10 text-center">
         <Link
-          href={`/advertise?package=${advertisePackageId}#contact`}
+          href={`/advertise?package=${advertisePackageId}#packages`}
           className="text-sm font-semibold text-coral transition-colors hover:text-coral-light"
         >
           Join the directory &rarr;

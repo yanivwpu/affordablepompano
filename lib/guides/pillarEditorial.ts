@@ -69,7 +69,7 @@ export const foodPillarEditorial: PillarEditorial = {
     },
     {
       label: "List Your Restaurant",
-      href: "/advertise?package=business-listing#contact",
+      href: "/advertise?package=business-listing#packages",
       description: "Featured placement in the Pompano restaurant directory.",
     },
   ],
@@ -161,7 +161,7 @@ export const excursionsPillarEditorial: PillarEditorial = {
       heading: "Book experiences and support local operators",
       paragraphs: [
         "Featured experiences below aggregate bookable tours with reviews and transparent pricing — fishing, snorkeling, parasailing, and more. Partner listings in our excursion directory include dedicated pages with phone, maps, and direct booking links; featured partners receive top placement and clear sponsorship labels.",
-        "Independent charter captains and tour operators can [[list an excursion|/advertise?package=business-listing#contact]] without rebuilding their web presence from scratch — one profile page, category placement, and internal links from guides that already rank for Pompano search traffic.",
+        "Independent charter captains and tour operators can [[list an excursion|/advertise?package=business-listing#packages]] without rebuilding their web presence from scratch — one profile page, category placement, and internal links from guides that already rank for Pompano search traffic.",
       ],
     },
   ],
@@ -211,7 +211,7 @@ export const businessesPillarEditorial: PillarEditorial = {
       paragraphs: [
         "Browse by category below or jump from our [[Homes hub|/homes]] and neighborhood guides when a specific professional need comes up — insurance while comparing flood quotes, an inspector after your offer is accepted, a roofer after a wind-mit report.",
         "Partner listings are paid placements clearly labeled on profile pages. Editorial guides remain independent; sponsorship never changes which neighborhoods or buying advice we recommend.",
-        "If you serve Pompano Beach or Broward County and want a permanent profile page plus internal links from high-traffic living guides, see our [[advertise page|/advertise?package=business-listing#contact]] for listing and featured packages.",
+        "If you serve Pompano Beach or Broward County and want a permanent profile page plus internal links from high-traffic living guides, see our [[advertise page|/advertise?package=business-listing#packages]] for listing and featured packages.",
       ],
     },
     {
@@ -240,7 +240,7 @@ export const businessesPillarEditorial: PillarEditorial = {
     },
     {
       label: "Advertise",
-      href: "/advertise?package=business-listing#contact",
+      href: "/advertise?package=business-listing#packages",
       description: "List your business in this directory.",
     },
   ],

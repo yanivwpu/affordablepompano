@@ -28,7 +28,7 @@ export default function DirectoryListingGrid({
       <aside className="rounded-sm border border-dashed border-teal/30 bg-sand/30 px-6 py-10 text-center">
         <p className="text-sm text-navy/60">{emptyLabel}</p>
         <Link
-          href={`/advertise?package=${advertisePackageId}#contact`}
+          href={`/advertise?package=${advertisePackageId}#packages`}
           className="mt-4 inline-flex items-center justify-center rounded-sm bg-teal px-5 py-2.5 text-sm font-semibold text-cream hover:bg-teal-light"
         >
           List Your Business

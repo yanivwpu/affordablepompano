@@ -97,7 +97,7 @@ export default function PillarHubSection({
             />
             <p className="mt-8 text-center">
               <Link
-                href={`/advertise?package=${pillar.advertisePackageId}#contact`}
+                href={`/advertise?package=${pillar.advertisePackageId}#packages`}
                 className="inline-flex items-center justify-center rounded-sm bg-teal px-6 py-3 text-sm font-semibold text-cream transition-colors hover:bg-teal-light"
               >
                 {pillar.advertiseCtaLabel ?? "List Your Business"}

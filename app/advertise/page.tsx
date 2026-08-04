@@ -1,4 +1,3 @@
-import AdvertiseContactForm from "@/components/AdvertiseContactForm";
 import {
   NewsletterSpotlightCard,
   VisibilityPackageCard,
@@ -21,17 +20,42 @@ import Link from "next/link";
 
 export const metadata = metadataForPage("advertise");
 
+const purchaseSteps = [
+  {
+    step: "1",
+    title: "Choose your package",
+    description: "Pick the visibility level that fits your business goals.",
+  },
+  {
+    step: "2",
+    title: "Complete secure checkout",
+    description: "Pay through Stripe — your card details stay with Stripe.",
+  },
+  {
+    step: "3",
+    title: "Submit your business information",
+    description:
+      "Complete a short onboarding form so we can build your listing accurately.",
+  },
+  {
+    step: "4",
+    title: "We review and prepare your page",
+    description:
+      "Our team reviews your details and prepares your Affordable Pompano page.",
+  },
+] as const;
+
 export default function AdvertisePage() {
   return (
     <>
       <ImagePageHero
         eyebrow="Local Visibility"
-        title="Get Your Business Featured in Affordable Pompano"
-        description="Reach locals, visitors, home buyers, and new residents exploring the best of Pompano Beach."
+        title="Choose the visibility package that fits your business."
+        description="Select a package, complete secure checkout, and provide your business information. Our team will review and prepare your Affordable Pompano page."
         image={images.pompanoPier}
         imageAlt={images.pompanoPierAlt}
-        primaryCta={{ label: "Get Started", href: "#contact" }}
-        secondaryCta={{ label: "See Packages", href: "#packages" }}
+        primaryCta={{ label: "See Packages", href: "#packages" }}
+        secondaryCta={{ label: "How It Works", href: "#how-it-works" }}
       />
 
       <section className="border-b border-sand-dark/40 bg-cream py-10 sm:py-12">
@@ -90,6 +114,45 @@ export default function AdvertisePage() {
         </div>
       </section>
 
+      <section
+        id="how-it-works"
+        className="scroll-mt-24 bg-background py-12 sm:py-14"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-teal">
+              How It Works
+            </p>
+            <h2 className="font-display mt-2 text-2xl font-medium text-navy sm:text-3xl">
+              From package to published page
+            </h2>
+            <p className="mx-auto mt-2 max-w-xl text-sm text-navy/65">
+              Checkout is secure through Stripe. Your page goes live after our
+              team reviews your business information — we do not promise
+              automatic or immediate publication.
+            </p>
+          </div>
+          <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {purchaseSteps.map((item) => (
+              <li
+                key={item.step}
+                className="rounded-sm border border-sand-dark/50 bg-cream p-5"
+              >
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal">
+                  Step {item.step}
+                </p>
+                <h3 className="font-display mt-2 text-lg text-navy">
+                  {item.title}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-navy/65">
+                  {item.description}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
       <section id="packages" className="scroll-mt-24 bg-warm-white py-12 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 text-center">
@@ -118,8 +181,7 @@ export default function AdvertisePage() {
           </div>
 
           <p className="mt-4 text-center text-xs text-navy/50">
-            Category Leader examples:{" "}
-            {categoryLeaderExamples.join(" · ")}
+            Category Leader examples: {categoryLeaderExamples.join(" · ")}
           </p>
 
           <div className="mt-10 border-t border-sand-dark/40 pt-8">
@@ -187,36 +249,19 @@ export default function AdvertisePage() {
             Ready to get in front of your next customer?
           </p>
           <p className="mt-2 max-w-md text-sm text-cream/85">
-            Spots are limited while we grow — reserve yours today.
+            Choose a package and complete secure checkout to get started.
           </p>
           <Link
-            href="#contact"
+            href="#packages"
             className="mt-5 inline-flex items-center justify-center rounded-sm bg-coral px-7 py-3 text-sm font-bold tracking-wide text-cream shadow-md transition-colors hover:bg-coral-light"
           >
-            Get Started
+            Choose Your Package
           </Link>
         </div>
       </section>
 
-      <section id="contact" className="scroll-mt-24 bg-background py-14 sm:py-16">
-        <div className="mx-auto max-w-xl px-4 sm:px-6">
-          <div className="text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-teal">
-              Get Started
-            </p>
-            <h2 className="font-display mt-2 text-2xl font-medium text-navy sm:text-3xl">
-              Apply for a listing or feature
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-navy/70">
-              Tell us about your business and which package fits best. We&apos;ll
-              confirm availability — usually within 1–2 business days.
-            </p>
-          </div>
-          <div className="mt-6 rounded-sm border border-sand-dark/60 bg-cream p-6 sm:p-8">
-            <AdvertiseContactForm />
-          </div>
-        </div>
-      </section>
+      {/* Legacy #contact anchor → packages (no broken links) */}
+      <div id="contact" className="scroll-mt-24" aria-hidden="true" />
     </>
   );
 }
