@@ -1,7 +1,9 @@
 export const WHACHAT_AGENT_PAGE =
   "https://app.whachatcrm.com/agents/yaniv-haramatiy";
 
-export const WHACHAT_WIDGET_ID = "51f64011-eb3a-48a4-bb10-031abd3c0cdc";
+/** Opaque WhachatCRM public widget id (`wgt_…`). Never a raw users.id UUID. */
+export const WHACHAT_WIDGET_ID =
+  "wgt_2314d74327e24b55ad512f94b389991d1c1571818107434a";
 
 export const WHACHAT_APP_ORIGIN = "https://app.whachatcrm.com";
 
