@@ -42,3 +42,5 @@ jobs:
             printf '::error::%s\n' "$details"
           fi
           exit "$build_status"
+      - name: Smoke test the production directory
+        run: node scripts/smoke-directory-release.mjs
