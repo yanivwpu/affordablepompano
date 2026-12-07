@@ -87,6 +87,11 @@ export default function ListingCardImage({
           aria-hidden="true"
         />
       )}
+      {listing.enhancedProfile?.illustrativeImages && (
+        <span className="absolute bottom-2 right-2 rounded-sm bg-navy/90 px-2 py-1 text-xs text-cream">
+          Kitchen illustration
+        </span>
+      )}
     </>
   );
 }

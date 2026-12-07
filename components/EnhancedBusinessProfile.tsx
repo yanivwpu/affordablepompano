@@ -11,6 +11,9 @@ const heading = "font-display text-3xl font-medium text-navy sm:text-4xl";
 
 export default function EnhancedBusinessProfile({ listing }: { listing: DirectoryListing }) {
   const profile = listing.enhancedProfile!;
+  const images = listing.gallery ?? [];
+  const showcase = images.slice(0, 3);
+  const illustrative = profile.illustrativeImages;
   const category = getCategoryById("business", listing.categoryId);
   const crumbs = [{ label: "Home", href: "/" }, { label: "Local Businesses", href: "/businesses" }];
   if (category) crumbs.push({ label: category.title, href: businessCategoryPath(category.id) });
@@ -20,25 +23,27 @@ export default function EnhancedBusinessProfile({ listing }: { listing: Director
       <div className="border-b border-sand-dark/40 bg-cream py-4">
         <Breadcrumbs className={container} items={[...crumbs, { label: listing.name }]} />
       </div>
-      <header className="relative isolate overflow-hidden bg-navy text-cream">
-        {listing.image && (
-          <>
-            <Image src={listing.image} alt={listing.imageAlt} fill priority sizes="100vw" className="-z-20 object-cover" />
-            <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/95 via-navy/80 to-navy/40" />
-          </>
-        )}
-        <div className={`${container} flex min-h-[460px] flex-col items-start justify-center py-16 sm:min-h-[550px]`}>
-          {listing.logo && <Image src={listing.logo} alt={`${listing.name} logo`} width={76} height={76} className="mb-5 size-[76px] rounded-sm bg-cream object-contain p-2" />}
-          <div className="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-widest">
-            {listing.plan === "featured" && <span className="rounded-sm bg-coral px-2.5 py-1">Featured Business</span>}
-            <span>{listing.category}</span>
+      <header className="bg-navy text-cream">
+        <div className={`${container} grid items-center gap-8 py-10 sm:py-14 ${listing.image ? "lg:grid-cols-2" : ""}`}>
+          <div className="min-w-0">
+            {listing.logo && <Image src={listing.logo} alt={`${listing.name} logo`} width={76} height={76} className="mb-5 size-[76px] rounded-sm bg-cream object-contain p-2" />}
+            <div className="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-widest">
+              {listing.plan === "featured" && <span className="rounded-sm bg-coral px-2.5 py-1">Featured Business</span>}
+              <span>{listing.category}</span>
+            </div>
+            {listing.headline && <p className="mt-5 font-semibold">{listing.name}</p>}
+            <h1 className="font-display mt-2 max-w-3xl text-4xl leading-tight sm:text-5xl">{listing.headline ?? listing.name}</h1>
+            <p className="mt-5 max-w-xl whitespace-pre-line text-base leading-relaxed text-cream/95 sm:text-lg">{profile.heroDescription ?? listing.shortDescription}</p>
+            <div className="mt-3">
+              <ListingActionButtons listing={listing} onDark />
+            </div>
           </div>
-          {listing.headline && <p className="mt-5 font-semibold">{listing.name}</p>}
-          <h1 className="font-display mt-2 max-w-3xl text-4xl leading-tight sm:text-6xl">{listing.headline ?? listing.name}</h1>
-          <p className="mt-5 max-w-xl whitespace-pre-line text-base leading-relaxed text-cream/95 sm:text-lg">{profile.heroDescription ?? listing.shortDescription}</p>
-          <div className="mt-3">
-            <ListingActionButtons listing={listing} onDark />
-          </div>
+          {listing.image && (
+            <figure className="relative aspect-[4/3] min-w-0 overflow-hidden rounded-lg">
+              <Image src={listing.image} alt={listing.imageAlt} fill priority sizes="(min-width: 1152px) 544px, (min-width: 1024px) 50vw, 100vw" className="object-cover" />
+              {illustrative && <figcaption className="absolute bottom-3 left-3 rounded-sm bg-navy/90 px-2.5 py-1.5 text-xs text-cream">AI-generated kitchen illustration</figcaption>}
+            </figure>
+          )}
         </div>
       </header>
 
@@ -63,6 +68,18 @@ export default function EnhancedBusinessProfile({ listing }: { listing: Director
             </aside>
           )}
         </div>
+        {showcase.length > 0 && (
+          <div className={`${container} mt-8 sm:mt-10`}>
+            {illustrative && <p className="mb-3 text-sm font-semibold text-navy/75">AI-generated kitchen illustrations for design inspiration</p>}
+            <ul aria-label={illustrative ? "Kitchen design illustrations" : "Kitchen project highlights"} className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              {showcase.map((image, index) => (
+                <li key={`${image.src}-${index}`} className="relative aspect-[5/4] overflow-hidden rounded-md">
+                  <Image src={image.src} alt={image.alt} fill sizes="(min-width: 1152px) 360px, (min-width: 640px) 33vw, 100vw" className="object-cover" />
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
 
       {profile.sections?.map((section, index) => (
@@ -89,12 +106,16 @@ export default function EnhancedBusinessProfile({ listing }: { listing: Director
         </section>
       ))}
 
-      {Boolean(listing.gallery?.length) && (
+      {images.length > 0 && (
         <section className={`${container} py-14 sm:py-20`}>
-          <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-teal">Project gallery</p>
+          <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-teal">{illustrative ? "Kitchen inspiration gallery" : "Project gallery"}</p>
           <h2 className={heading}>Imagine the Possibilities</h2>
-          {profile.galleryIntro && <p className="mt-3 max-w-2xl text-navy/75">{profile.galleryIntro}</p>}
-          <div className="mt-7"><ProfileGallery images={listing.gallery!} /></div>
+          {illustrative ? (
+            <p className="mt-3 max-w-2xl text-navy/75">These AI-generated illustrations show possible layouts, finishes, and storage ideas.</p>
+          ) : profile.galleryIntro && (
+            <p className="mt-3 max-w-2xl text-navy/75">{profile.galleryIntro}</p>
+          )}
+          <div className="mt-7"><ProfileGallery images={images} illustrative={illustrative} /></div>
         </section>
       )}
 

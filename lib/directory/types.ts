@@ -74,6 +74,7 @@ export type EnhancedProfile = {
   aboutHeading?: string;
   sections?: ProfileSection[];
   galleryIntro?: string;
+  illustrativeImages?: boolean;
   closingHeading?: string;
   closingDescription?: string;
 };

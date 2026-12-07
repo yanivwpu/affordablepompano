@@ -65,6 +65,7 @@ export function profileListing(row: DirectoryProfileRow): DirectoryListing {
       aboutHeading: content.aboutHeading,
       sections: content.sections,
       galleryIntro: content.galleryIntro,
+      illustrativeImages: content.illustrativeImages,
       closingHeading: content.closingHeading,
       closingDescription: content.closingDescription,
     },
