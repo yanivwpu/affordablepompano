@@ -72,6 +72,7 @@ export async function saveDirectoryProfile(_previous: string, data: FormData) {
       return "Profile sections need a heading and items with a title and description.";
     }
     content.gallery = gallery;
+    if (data.has("illustrativeImages")) content.illustrativeImages = true;
     content.sections = sections;
   } catch {
     return "Enter valid JSON for gallery images and profile sections.";

@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import type { ListingMedia } from "@/lib/directory/types";
 
-export default function ProfileGallery({ images }: { images: ListingMedia[] }) {
+export default function ProfileGallery({ images, illustrative }: { images: ListingMedia[]; illustrative?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const swipeStart = useRef<number | null>(null);
@@ -36,7 +36,7 @@ export default function ProfileGallery({ images }: { images: ListingMedia[] }) {
       </div>
       <dialog
         ref={dialog}
-        aria-label="Project photos"
+        aria-label={illustrative ? "Kitchen illustrations" : "Project photos"}
         className="fixed inset-0 m-auto max-h-[95dvh] w-[min(94vw,1000px)] max-w-none overflow-auto rounded-sm bg-navy p-4 text-cream backdrop:bg-black/80"
         onClose={() => trigger.current?.focus()}
         onKeyDown={(event) => {

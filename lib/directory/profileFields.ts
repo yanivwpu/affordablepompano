@@ -30,5 +30,6 @@ type Field = (typeof profileFields)[number][0];
 
 export type DirectoryProfileContent = Partial<Record<Field, string>> & {
   gallery?: ListingMedia[];
+  illustrativeImages?: boolean;
   sections?: EnhancedProfile["sections"];
 };

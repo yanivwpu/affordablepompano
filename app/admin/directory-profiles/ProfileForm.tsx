@@ -40,6 +40,9 @@ export default function ProfileForm({ profile }: { profile: DirectoryProfileRow 
         </label>
       ))}
       <ProfileContentFields initialGallery={profile.content.gallery ?? []} initialSections={profile.content.sections ?? []} />
+      <label className="sm:col-span-2">
+        <input type="checkbox" name="illustrativeImages" defaultChecked={profile.content.illustrativeImages} /> Label profile imagery as illustrative
+      </label>
       <label className="space-y-1">
         Directory placement
         <select className={inputClass} name="placement" defaultValue={profile.complimentary_featured ? "complimentary" : profile.plan}>
