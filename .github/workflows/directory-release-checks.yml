@@ -10,12 +10,12 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
-          node-version: '22'
+          node-version: '24'
           cache: npm
       - run: npm ci
       - name: Lint changed source files
@@ -27,4 +27,18 @@ jobs:
             npx eslint -- "${files[@]}"
           fi
       - run: npm test
-      - run: npm run build
+      - name: Production build
+        run: |
+          set +e
+          npm run build > "$RUNNER_TEMP/directory-build.log" 2>&1
+          build_status=$?
+          set -e
+          cat "$RUNNER_TEMP/directory-build.log"
+          if (( build_status )); then
+            details=$(tail -60 "$RUNNER_TEMP/directory-build.log")
+            details=${details//%/%25}
+            details=${details//$'\r'/%0D}
+            details=${details//$'\n'/%0A}
+            printf '::error::%s\n' "$details"
+          fi
+          exit "$build_status"
