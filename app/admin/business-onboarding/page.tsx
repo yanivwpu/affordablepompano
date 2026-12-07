@@ -51,7 +51,10 @@ export default async function AdminBusinessOnboardingListPage({
               Review partner submissions before publishing.
             </p>
           </div>
-          <AdminLogoutButton />
+          <div className="flex items-center gap-4">
+            <Link href="/admin/directory-profiles" className="text-sm font-semibold text-teal underline">Directory profiles</Link>
+            <AdminLogoutButton />
+          </div>
         </div>
 
         <div className="mt-6 flex flex-wrap gap-2">

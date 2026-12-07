@@ -1,0 +1,46 @@
+name: Directory release checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Lint changed source files
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          mapfile -d '' files < <(git diff --diff-filter=ACMR --name-only -z "$BASE_SHA"...HEAD -- '*.ts' '*.tsx' '*.js' '*.mjs')
+          if (( ${#files[@]} )); then
+            npx eslint -- "${files[@]}"
+          fi
+      - run: npm test
+      - name: Production build
+        run: |
+          set +e
+          npm run build > "$RUNNER_TEMP/directory-build.log" 2>&1
+          build_status=$?
+          set -e
+          cat "$RUNNER_TEMP/directory-build.log"
+          if (( build_status )); then
+            details=$(tail -60 "$RUNNER_TEMP/directory-build.log")
+            details=${details//%/%25}
+            details=${details//$'\r'/%0D}
+            details=${details//$'\n'/%0A}
+            printf '::error::%s\n' "$details"
+          fi
+          exit "$build_status"
+      - name: Smoke test the production directory
+        run: node scripts/smoke-directory-release.mjs

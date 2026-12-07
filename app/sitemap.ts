@@ -1,3 +1,6 @@
+import { contractorsCategoryPath } from "@/lib/directory/categoryFilter";
+import { getDirectoryProfiles } from "@/lib/directory/profiles";
+import { connection } from "next/server";
 import { getAllDirectorySitemapEntries, directoryPath } from "@/lib/directory";
 import { getAllGuideSlugs, guidePath } from "@/lib/guides";
 import { SITE_URL } from "@/lib/seo";
@@ -15,7 +18,12 @@ const staticRoutes: MetadataRoute.Sitemap = [
   { url: `${SITE_URL}/advertise`, lastModified: new Date("2026-06-14"), changeFrequency: "monthly", priority: 0.6 },
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  await connection();
+  const managedBusinessRoutes = (await getDirectoryProfiles(true)).map((profile) => ({
+    url: `${SITE_URL}${directoryPath("business", profile.slug)}`,
+    lastModified: profile.updated_at ? new Date(profile.updated_at) : undefined,
+  }));
   const guideRoutes: MetadataRoute.Sitemap = getAllGuideSlugs().map((slug) => ({
     url: `${SITE_URL}${guidePath(slug)}`,
     lastModified: new Date("2026-06-23"),
@@ -31,5 +39,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     }));
 
-  return [...staticRoutes, ...listingRoutes, ...guideRoutes];
+  return [
+    ...staticRoutes,
+    { url: `${SITE_URL}${contractorsCategoryPath}` },
+    ...listingRoutes,
+    ...managedBusinessRoutes,
+    ...guideRoutes,
+  ];
 }

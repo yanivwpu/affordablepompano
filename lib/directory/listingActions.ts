@@ -116,7 +116,7 @@ export function getListingActions(listing: DirectoryListing): ListingAction[] {
       actions.push({
         key: "website",
         href: websiteUrl,
-        label: "Visit Website",
+        label: listing.enhancedProfile ? "Visit Official Website" : "Visit Website",
         primary: !bookingUrl,
       });
     } else if (contactHref && !listing.enableContactCta) {
@@ -137,7 +137,7 @@ export function getListingActions(listing: DirectoryListing): ListingAction[] {
     }
 
     if (phoneHref && !listing.enableContactCta) {
-      actions.push({ key: "phone", href: phoneHref, label: "Call" });
+      actions.push({ key: "phone", href: phoneHref, label: listing.enhancedProfile ? "Call Now" : "Call" });
     }
 
     if (listing.enableShareCta) {

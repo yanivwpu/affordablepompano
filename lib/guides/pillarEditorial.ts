@@ -96,7 +96,7 @@ export const homesPillarEditorial: PillarEditorial = {
       heading: "Local pros you will actually need",
       paragraphs: [
         "A smooth Pompano purchase involves more than an agent. Mortgage brokers who understand snowbird financing, title companies familiar with Broward HOA estoppels, home inspectors who write wind-mitigation reports, and insurance agents who quote flood alongside homeowners policies — these are not optional extras on a tight closing timeline.",
-        "Our [[Local Business Directory|/businesses]] lists vetted partners in real estate, mortgage, title, insurance, attorneys, and inspection categories. Featured listings include dedicated profile pages; standard listings still give you direct phone and website links without hunting generic national directories.",
+        "Our [[Local Business Directory|/businesses]] lists business partners in real estate, mortgage, title, insurance, attorneys, and inspection categories. Featured listings include dedicated profile pages; standard listings still give you direct phone and website links without hunting generic national directories.",
         "For a deeper look at daily life in one walkable corridor, see [[Old Pompano Neighborhood Spotlight|/guides/neighborhood-spotlight-old-pompano]] — brunch patios, local shops, and the inland rhythm that beach-week visitors often miss.",
       ],
     },
@@ -192,7 +192,7 @@ export const excursionsPillarEditorial: PillarEditorial = {
 
 export const businessesPillarEditorial: PillarEditorial = {
   introShort: [
-    "Buying or maintaining a home in Pompano means hiring Broward County pros who know local flood zones, HOA timelines, and hurricane prep — not generic national directories. Browse trusted partners below by category.",
+    "Buying or maintaining a home in Pompano means hiring Broward County pros who know local flood zones, HOA timelines, and hurricane prep — not generic national directories. Browse business partners below by category.",
   ],
   introParagraphs: [
     "Moving to Pompano Beach — or buying a second home here — means hiring local pros who know Broward County timelines, not generic national brands that treat your closing like any other Florida file. Flood insurance quotes differ block by block. Wind-mitigation inspections change premiums. Title companies that understand HOA estoppels save weeks on condo purchases. This directory exists so residents and relocators find attorneys, lenders, inspectors, contractors, and everyday services with dedicated profile pages, direct contact links, and category placement across Affordable Pompano's living and buying guides.",

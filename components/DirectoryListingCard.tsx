@@ -167,14 +167,13 @@ function SpotlightFeaturedListingCard({
           <p className="mt-2 text-xs text-navy/45">{listing.hours}</p>
         )}
 
-        {showCardActions ? (
-          <ListingActions listing={listing} compact />
-        ) : (
+        {showCardActions && <ListingActions listing={listing} compact />}
+        {(!showCardActions || listing.enhancedProfile) && (
           <Link
             href={listingHref}
             className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-coral transition-all group-hover:gap-2.5 group-hover:text-coral-light"
           >
-            Learn more
+            {listing.enhancedProfile ? "View Business" : "Learn more"}
             <span aria-hidden="true">&rarr;</span>
           </Link>
         )}
@@ -274,7 +273,7 @@ function FeaturedListingCard({
               href={listingHref}
               className="mt-auto inline-flex items-center gap-2 pt-3 text-sm font-semibold text-coral transition-all group-hover:gap-2.5 group-hover:text-coral-light"
             >
-              Learn more
+              {listing.enhancedProfile ? "View Business" : "Learn more"}
               <span aria-hidden="true">&rarr;</span>
             </Link>
           )}
@@ -287,14 +286,12 @@ function FeaturedListingCard({
 function PremiumVerticalListingCard({
   listing,
   listingHref,
-  badges,
   rating,
   priority,
   showActions,
 }: {
   listing: DirectoryListing;
   listingHref: string;
-  badges: { label: string; style: string }[];
   rating: string | null;
   priority?: boolean;
   showActions?: boolean;
@@ -378,9 +375,9 @@ function PremiumVerticalListingCard({
             <p className="mt-2 text-xs text-navy/45">{listing.hours}</p>
           )}
 
-          {!showCardActions && (
+          {(!showCardActions || listing.enhancedProfile) && (
             <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-coral transition-all group-hover:gap-2.5 group-hover:text-coral-light">
-              Learn more
+              {listing.enhancedProfile ? "View Business" : "Learn more"}
               <span aria-hidden="true">&rarr;</span>
             </span>
           )}
@@ -445,9 +442,9 @@ function StandardListingCard({
           <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-navy/70">
             {listing.shortDescription}
           </p>
-          {!showCardActions && (
+          {(!showCardActions || listing.enhancedProfile) && (
             <span className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-coral transition-all group-hover:gap-2.5 group-hover:text-coral-light">
-              Learn more
+              {listing.enhancedProfile ? "View Business" : "Learn more"}
               <span aria-hidden="true">&rarr;</span>
             </span>
           )}
@@ -491,7 +488,6 @@ export default function DirectoryListingCard({
       <PremiumVerticalListingCard
         listing={listing}
         listingHref={listingHref}
-        badges={badges}
         rating={rating}
         priority={priority}
         showActions={showActions}
