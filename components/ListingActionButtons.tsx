@@ -8,6 +8,7 @@ import Link from "next/link";
 type ListingActionButtonsProps = {
   listing: DirectoryListing;
   compact?: boolean;
+  onDark?: boolean;
 };
 
 async function shareListing(listing: DirectoryListing) {
@@ -35,6 +36,7 @@ async function shareListing(listing: DirectoryListing) {
 export default function ListingActionButtons({
   listing,
   compact = false,
+  onDark = false,
 }: ListingActionButtonsProps) {
   const actions = getListingActions(listing);
 
@@ -50,7 +52,9 @@ export default function ListingActionButtons({
         const className = `${btnClass} ${
           action.primary
             ? "bg-coral font-bold tracking-wide text-cream shadow-sm transition-colors hover:bg-coral-light"
-            : action.key === "phone" ||
+            : onDark
+              ? "border border-cream/60 bg-cream text-navy hover:bg-white"
+              : action.key === "phone" ||
                 action.key === "website" ||
                 action.key === "contact"
               ? "border border-teal/25 bg-white/60 text-teal transition-colors hover:border-teal hover:bg-teal hover:text-cream"

@@ -63,6 +63,21 @@ export type ListingReview = {
   url?: string;
 };
 
+export type ProfileSection = {
+  title: string;
+  intro?: string;
+  items: { title: string; description: string; image?: ListingMedia }[];
+};
+
+export type EnhancedProfile = {
+  heroDescription?: string;
+  aboutHeading?: string;
+  sections?: ProfileSection[];
+  galleryIntro?: string;
+  closingHeading?: string;
+  closingDescription?: string;
+};
+
 export type DirectoryListing = {
   id: string;
   slug: string;
@@ -109,6 +124,7 @@ export type DirectoryListing = {
   structuredHours?: ListingHours;
   socialLinks?: SocialLink[];
   gallery?: ListingMedia[];
+  enhancedProfile?: EnhancedProfile;
   videoUrl?: string;
   reviews?: ListingReview;
   promotions?: ListingPromotion[];

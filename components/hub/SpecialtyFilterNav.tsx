@@ -1,5 +1,5 @@
 import type { DirectorySpecialty } from "@/lib/directory/categories";
-import { businessCategoryFilterHref } from "@/lib/directory/categoryFilter";
+import { businessCategoryPath } from "@/lib/directory/categoryFilter";
 import Link from "next/link";
 
 type SpecialtyFilterNavProps = {
@@ -32,7 +32,7 @@ export default function SpecialtyFilterNav({
           return (
             <li key={item.id ?? "all"}>
               <Link
-                href={businessCategoryFilterHref(categoryId, item.id)}
+                href={businessCategoryPath(categoryId, item.id)}
                 className={`inline-flex whitespace-nowrap rounded-sm px-3.5 py-2 text-xs font-semibold uppercase tracking-wider transition-colors ${
                   active
                     ? "bg-teal text-cream"

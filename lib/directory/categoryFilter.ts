@@ -112,3 +112,16 @@ export function businessCategoryFilterHref(
 export function getBusinessParentCategoryIds(): string[] {
   return businessCategories.map((cat) => cat.id);
 }
+
+
+export const contractorsCategoryId = "contractors";
+export const contractorsCategoryPath = "/businesses/categories/contractors";
+
+export function businessCategoryPath(categoryId: string, specialtyId?: string): string {
+  if (categoryId !== contractorsCategoryId) {
+    return businessCategoryFilterHref(categoryId, specialtyId);
+  }
+  return specialtyId
+    ? `${contractorsCategoryPath}?${new URLSearchParams({ specialty: specialtyId })}`
+    : contractorsCategoryPath;
+}

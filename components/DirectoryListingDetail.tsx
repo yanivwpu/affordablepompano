@@ -1,3 +1,4 @@
+import EnhancedBusinessProfile from "@/components/EnhancedBusinessProfile";
 import DirectoryListingCard from "@/components/DirectoryListingCard";
 import DirectoryListingSchema from "@/components/DirectoryListingSchema";
 import ListingActionButtons from "@/components/ListingActionButtons";
@@ -17,6 +18,7 @@ type DirectoryListingDetailProps = {
   sectionLabel: string;
   sectionPath: string;
   claimPackageId: string;
+  preview?: boolean;
 };
 
 export default function DirectoryListingDetail({
@@ -24,7 +26,17 @@ export default function DirectoryListingDetail({
   sectionLabel,
   sectionPath,
   claimPackageId,
+  preview = false,
 }: DirectoryListingDetailProps) {
+  if (listing.enhancedProfile) {
+    return (
+      <>
+        {!preview && <DirectoryListingSchema listing={listing} sectionLabel={sectionLabel} sectionPath={sectionPath} />}
+        <EnhancedBusinessProfile listing={listing} />
+      </>
+    );
+  }
+
   const related = getRelatedListings(listing);
   const paragraphs = listing.fullDescription.split("\n\n").filter(Boolean);
   const portraitHero = resolveListingImagePresentation(listing) === "portrait";

@@ -10,14 +10,15 @@ import PillarIntro from "@/components/PillarIntro";
 import { hubSectionSpacing } from "@/lib/hubLayout";
 import {
   getCategoriesForType,
-  getListingsByCategory,
-  getListingsByType,
   sortListings,
 } from "@/lib/directory";
 import {
+  contractorsCategoryId,
   filterBusinessListings,
+  listingMatchesBusinessFilter,
   resolveBusinessDirectoryFilter,
 } from "@/lib/directory/categoryFilter";
+import { getPublicBusinessListings } from "@/lib/directory/profiles";
 import { guides } from "@/lib/guides";
 import { businessesPillar, pillarGuideCards } from "@/lib/guides/pillarContent";
 import { businessesPillarEditorial } from "@/lib/guides/pillarEditorial";
@@ -32,16 +33,8 @@ const businessCategoryNav = getCategoriesForType("business").filter((cat) =>
   businessesPillar.directoryCategoryIds.includes(cat.id),
 );
 
-const allBusinessListings = getListingsByType("business");
-
 const businessGuideCards = dedupeGuideCardImages(
   pillarGuideCards(guides, businessesPillar.guides),
-);
-
-const populatedBusinessCategoryIds = new Set(
-  businessCategoryNav
-    .filter((cat) => getListingsByCategory("business", cat.id).length > 0)
-    .map((cat) => cat.id),
 );
 
 type BusinessesPageProps = {
@@ -56,6 +49,13 @@ export default async function BusinessesPage({
 }: BusinessesPageProps) {
   const params = await searchParams;
   const filter = resolveBusinessDirectoryFilter(params);
+  const allBusinessListings = await getPublicBusinessListings();
+  const populatedBusinessCategoryIds = new Set(
+    businessCategoryNav
+      .filter((cat) => cat.id === contractorsCategoryId ||
+        allBusinessListings.some((listing) => listingMatchesBusinessFilter(listing, { categoryId: cat.id })))
+      .map((cat) => cat.id),
+  );
   const selectedCategory = filter.category;
   const selectedSpecialty = filter.specialty;
 
@@ -86,7 +86,7 @@ export default async function BusinessesPage({
       <ImagePageHero
         eyebrow="Local Businesses"
         title="Who Should You Hire in Pompano Beach?"
-        description="Attorneys, insurance agents, contractors, medical practices, and local services — trusted businesses serving Pompano Beach residents and newcomers."
+        description="Attorneys, insurance agents, contractors, medical practices, and local services serving Pompano Beach residents and newcomers."
         image={images.palmBeach}
         imageAlt={images.palmBeachAlt}
         primaryCta={{ label: "Partner Listings", href: "#featured-listings" }}
@@ -104,8 +104,8 @@ export default async function BusinessesPage({
           id="featured-listings"
           eyebrow="Premium Picks"
           title="Featured Local Businesses"
-          description="Vetted partners with dedicated profile pages, direct contact links, and clear sponsorship labels."
-          advertisePackageId={businessesPillar.advertisePackageId}
+          description="Promoted businesses with dedicated profiles and direct contact links."
+          advertisePackageId="featured-business"
           advertiseCtaLabel={businessesPillar.advertiseCtaLabel}
         />
       )}

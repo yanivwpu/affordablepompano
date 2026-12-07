@@ -1,0 +1,30 @@
+name: Directory release checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Lint changed source files
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          mapfile -d '' files < <(git diff --diff-filter=ACMR --name-only -z "$BASE_SHA"...HEAD -- '*.ts' '*.tsx' '*.js' '*.mjs')
+          if (( ${#files[@]} )); then
+            npx eslint -- "${files[@]}"
+          fi
+      - run: npm test
+      - run: npm run build

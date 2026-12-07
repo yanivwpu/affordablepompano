@@ -84,6 +84,9 @@ export const businessCategories: DirectoryCategory[] = [
     description: "Remodeling, additions, and hurricane hardening.",
     specialties: [
       { id: "remodeling", title: "Remodeling", shortLabel: "Remodeling" },
+      { id: "kitchen-remodeling", title: "Kitchen Remodeling", shortLabel: "Kitchen Remodeling" },
+      { id: "custom-cabinetry", title: "Custom Cabinetry", shortLabel: "Custom Cabinetry" },
+      { id: "kitchen-design", title: "Kitchen Design", shortLabel: "Kitchen Design" },
       { id: "additions", title: "Home Additions", shortLabel: "Additions" },
       { id: "hurricane", title: "Hurricane Hardening", shortLabel: "Hurricane" },
     ],

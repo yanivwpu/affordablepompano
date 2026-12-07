@@ -1,6 +1,8 @@
 import type { DirectoryListing } from "./types";
 import { getEmailAddress, getWebsiteUrl } from "./listingLinks";
 import { createPageMetadata, SITE_NAME, SITE_URL } from "@/lib/seo";
+import { businessCategoryPath } from "./categoryFilter";
+import { getCategoryById } from "./categories";
 import { directoryPath } from "./index";
 import type { Metadata } from "next";
 
@@ -24,21 +26,32 @@ export function createListingBreadcrumbSchema(
   sectionLabel: string,
   sectionPath: string,
 ) {
-  const url = `${SITE_URL}${directoryPath(listing.type, listing.slug)}`;
+  const items = [
+    { name: "Home", item: SITE_URL },
+    { name: sectionLabel, item: `${SITE_URL}${sectionPath}` },
+  ];
+  if (listing.enhancedProfile && listing.type === "business") {
+    const category = getCategoryById("business", listing.categoryId);
+    if (category) {
+      items.push({
+        name: category.title,
+        item: `${SITE_URL}${businessCategoryPath(category.id).split("#")[0]}`,
+      });
+    }
+  }
+  items.push({
+    name: listing.name,
+    item: `${SITE_URL}${directoryPath(listing.type, listing.slug)}`,
+  });
 
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: sectionLabel,
-        item: `${SITE_URL}${sectionPath}`,
-      },
-      { "@type": "ListItem", position: 3, name: listing.name, item: url },
-    ],
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      ...item,
+    })),
   };
 }
 
@@ -58,7 +71,7 @@ export function createListingSchema(listing: DirectoryListing) {
     "@type": schemaType,
     name: listing.name,
     description: listing.shortDescription,
-    image: listing.image,
+    image: listing.image ? new URL(listing.image, SITE_URL).href : undefined,
     url,
     telephone: listing.phone,
     email: getEmailAddress(listing.email),
