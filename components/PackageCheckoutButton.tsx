@@ -25,7 +25,7 @@ export default function PackageCheckoutButton({
   if (!config.active || !config.paymentLink) {
     return (
       <span className={className ?? disabledClass} role="status">
-        Contact us to get started
+        {config.inactiveCtaLabel ?? "Contact us to get started"}
       </span>
     );
   }

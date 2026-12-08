@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   CHECKOUT_PACKAGE_IDS,
   getPackageCheckoutConfig,
@@ -37,6 +37,31 @@ describe("package checkout config", () => {
     if (!process.env.NEXT_PUBLIC_STRIPE_LINK_FEATURED_BUSINESS) {
       expect(config!.paymentLink).toBeNull();
       expect(config!.active).toBe(false);
+    }
+  });
+
+  it("pauses only newsletter sales with configured links and preserves onboarding", async () => {
+    vi.resetModules();
+    vi.stubEnv("NEXT_PUBLIC_STRIPE_LINK_NEWSLETTER_SPOTLIGHT", "https://example.test/newsletter");
+    vi.stubEnv("NEXT_PUBLIC_STRIPE_LINK_FEATURED_BUSINESS", "https://example.test/featured");
+    vi.stubEnv("NEXT_PUBLIC_STRIPE_LINK_HOMEPAGE_SPOTLIGHT", "https://example.test/homepage");
+    try {
+      const { getPackageCheckoutConfig: readConfig } = await import("@/lib/advertise/checkout");
+      expect(readConfig("newsletter-spotlight")).toMatchObject({
+        active: false,
+        paymentLink: null,
+        inactiveCtaLabel: "Coming soon",
+        onboardingPath: "/business-onboarding?directory=affordable-pompano&package=newsletter-spotlight",
+      });
+      expect(readConfig("featured-business")).toMatchObject({
+        active: true, paymentLink: "https://example.test/featured", ctaLabel: "Become Featured",
+      });
+      expect(readConfig("homepage-spotlight")).toMatchObject({
+        active: true, paymentLink: "https://example.test/homepage", ctaLabel: "Reserve Spotlight",
+      });
+    } finally {
+      vi.unstubAllEnvs();
+      vi.resetModules();
     }
   });
 
