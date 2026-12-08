@@ -24,8 +24,14 @@ export type PackageCheckoutConfig = {
   paymentLink: string | null;
   onboardingPath: string;
   ctaLabel: string;
+  inactiveCtaLabel?: string;
   active: boolean;
   availabilityNote?: string;
+};
+
+// Keep package metadata and post-purchase onboarding available while new sales are paused.
+const PAUSED_CHECKOUT_LABELS: Partial<Record<CheckoutPackageId, string>> = {
+  "newsletter-spotlight": "Coming soon",
 };
 
 const PAYMENT_LINK_BY_PACKAGE: Record<CheckoutPackageId, string | undefined> = {
@@ -101,7 +107,8 @@ export function getPackageCheckoutConfig(
   const id = resolveCheckoutPackageId(packageId);
   if (!id) return null;
 
-  const paymentLink = readPaymentLink(id);
+  const inactiveCtaLabel = PAUSED_CHECKOUT_LABELS[id];
+  const paymentLink = inactiveCtaLabel ? null : readPaymentLink(id);
   return {
     packageId: id,
     displayName: displayNameFor(id),
@@ -109,6 +116,7 @@ export function getPackageCheckoutConfig(
     paymentLink,
     onboardingPath: `/business-onboarding?directory=affordable-pompano&package=${id}`,
     ctaLabel: CTA_LABELS[id],
+    inactiveCtaLabel,
     active: Boolean(paymentLink),
     availabilityNote: AVAILABILITY_NOTES[id],
   };
