@@ -11,7 +11,7 @@ export const parkingPierGuide: Guide = {
   image: guideImages.parkingPierTips.src,
   imageAlt: guideImages.parkingPierTips.alt,
   publishedAt: "2026-06-07",
-  updatedAt: "2026-06-23",
+  updatedAt: "2026-12-08",
   relatedSlugs: [
     "first-timers-guide-pompano-beach",
     "best-free-things-to-do",
@@ -63,7 +63,7 @@ export const parkingPierGuide: Guide = {
       type: "section",
       heading: "Where to look for parking",
       paragraphs: [
-        "Municipal lots and metered street spaces closest to the pier fill first. Expand your radius north and south along A1A — an extra block often means open curbs.",
+        "The former public Beach Parking Lot near Atlantic Boulevard and A1A closed permanently in November 2026. Nearby paid options include the Pier Garage, Oceanside lot, and designated street spaces. Check the [[City’s parking update|https://cms.pompanobeachfl.gov/press-release/beach-parking-lot-to-close-as-w-development-moves-forward]] and follow posted rates and restrictions.",
         "Some hotels and restaurants validate for patrons only — don't assume public access in private lots; tow trucks operate in season.",
         "Residential side streets off the main drag may have time limits or permit zones — read signs carefully to avoid tickets.",
       ],
@@ -74,7 +74,14 @@ export const parkingPierGuide: Guide = {
       paragraphs: [
         "Budget roughly $2–$4 per hour in prime zones spring 2026 — confirm on-site signage because rates adjust. Full-day beach trips add up; split costs by parking farther and walking.",
         "Mobile pay apps reduce fumbling at machines but need cell signal. Keep a card and small cash as backup.",
-        "Free parking exists in select areas farther inland — you'll trade walk time for savings. Fine for pier fishing half-days; less ideal hauling chairs and coolers.",
+      ],
+    },
+    {
+      type: "section",
+      heading: "Free park-and-ride to Fisher Family Pier",
+      paragraphs: [
+        "Park free at City Hall (100 W Atlantic Boulevard) or at the Old Town lot (NE 2nd Street and NE 2nd Avenue), then request the free, on-demand Fishing Village Shuttle in the Ride Circuit app.",
+        "Regular service runs 11 a.m.–10 p.m. Friday through Sunday and on holidays. Check the [[City’s Pompano Circuit page|https://www.pompanobeachfl.gov/residents/pompano-circuit]] for service updates, pickup details, and accessible rides.",
       ],
     },
     {
@@ -153,7 +160,7 @@ export const parkingPierGuide: Guide = {
     {
       question: "Is there free parking at Pompano Beach pier?",
       answer:
-        "Limited free or lower-cost options exist farther from the pier core. Prime adjacent lots are usually paid — arrive very early for the best free street odds.",
+        "The lots right by the pier are generally paid. During regular Friday–Sunday and holiday shuttle hours, park free at City Hall or the Old Town lot and ride the Fishing Village Shuttle to the pier.",
     },
     {
       question: "What time should I arrive for easy parking?",

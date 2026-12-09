@@ -11,7 +11,7 @@ export const seasonalEventsGuide: Guide = {
   image: guideImages.seasonalEvents.src,
   imageAlt: guideImages.seasonalEvents.alt,
   publishedAt: "2026-06-04",
-  updatedAt: "2026-06-23",
+  updatedAt: "2026-12-08",
   relatedSlugs: [
     "first-timers-guide-pompano-beach",
     "best-free-things-to-do",
@@ -35,6 +35,29 @@ export const seasonalEventsGuide: Guide = {
     },
   ],
   content: [
+    {
+      type: "section",
+      heading: "Holiday Boat Parade: A local’s guide to Friday, December 11, 2026",
+      paragraphs: [
+        "There’s nothing quite like a Pompano holiday night on the Intracoastal. The boats dress up in strings of color, and half the fun is guessing what the next crew dreamed up. The parade starts at 6 p.m. on Friday, December 11. If you’re going with family or meeting friends, pick your viewing spot first, then work backward from where you’ll park.",
+      ],
+    },
+    {
+      type: "section",
+      heading: "The traffic heads-up: Three bridges stay raised",
+      paragraphs: [
+        "The East Atlantic Boulevard, NE 14th Street, and East Hillsboro Boulevard bridges are scheduled to stay raised from 6:30 to 9:30 p.m. that evening. If your plans are across the Intracoastal, cross early or leave the drive until after the window. If you’re just heading to dinner, choosing somewhere on your side of the water may save you a long wait. See the [[U.S. Coast Guard notice, page 27|https://navcen.uscg.gov/sites/default/files/pdf/lnms/lnm07482026.pdf#page=27]].",
+      ],
+    },
+    {
+      type: "section",
+      heading: "Where to park, and what not to count on",
+      paragraphs: [
+        "If you’re spending the evening near Fisher Family Pier, the paid Pier Parking Garage is at 3460 NE 3rd Street. The Oceanside lot and designated metered street spaces are other beach-area options. Arrive early and check posted signs and rates. The former Beach Parking Lot near Atlantic Boulevard and A1A is permanently closed. These are beach parking options, not designated parade-viewing lots.",
+        "For a regular weekend pier visit, park free at City Hall (100 W Atlantic Boulevard) or the Old Town lot (NE 2nd Street and NE 2nd Avenue) and request the Fishing Village Shuttle through Ride Circuit. Check the [[City’s Circuit page|https://www.pompanobeachfl.gov/residents/pompano-circuit]] before relying on it Friday night: its regular schedule isn’t confirmation of parade-night routing. Our [[Parking & Pier Access Tips|/guides/parking-pier-access-tips]] has the details.",
+        "Rather skip the traffic? Make a night of it at home and watch the livestream. The [[City’s parade announcement|https://www.pompanobeachfl.gov/blog/a-party-in-the-u-s-a-lights-up-the-intracoastal]] has viewing and livestream details.",
+      ],
+    },
     {
       type: "section",
       heading: "How seasons shape Pompano Beach",
