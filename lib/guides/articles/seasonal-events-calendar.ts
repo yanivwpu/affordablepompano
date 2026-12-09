@@ -55,6 +55,7 @@ export const seasonalEventsGuide: Guide = {
       paragraphs: [
         "If you’re spending the evening near Fisher Family Pier, the paid Pier Parking Garage is at 3460 NE 3rd Street. The Oceanside lot and designated metered street spaces are other beach-area options. Arrive early and check posted signs and rates. The former Beach Parking Lot near Atlantic Boulevard and A1A is permanently closed. These are beach parking options, not designated parade-viewing lots.",
         "For a regular weekend pier visit, park free at City Hall (100 W Atlantic Boulevard) or the Old Town lot (NE 2nd Street and NE 2nd Avenue) and request the Fishing Village Shuttle through Ride Circuit. Check the [[City’s Circuit page|https://www.pompanobeachfl.gov/residents/pompano-circuit]] before relying on it Friday night: its regular schedule isn’t confirmation of parade-night routing. Our [[Parking & Pier Access Tips|/guides/parking-pier-access-tips]] has the details.",
+        "Coming in from out of town? Make a weekend of it. Browse [[short-term vacation rentals in Pompano Beach|/homes#vacation-stays]] for a place to stay while you’re here.",
         "Rather skip the traffic? Make a night of it at home and watch the livestream. The [[City’s parade announcement|https://www.pompanobeachfl.gov/blog/a-party-in-the-u-s-a-lights-up-the-intracoastal]] has viewing and livestream details.",
       ],
     },
