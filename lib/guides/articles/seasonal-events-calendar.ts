@@ -11,7 +11,7 @@ export const seasonalEventsGuide: Guide = {
   image: guideImages.seasonalEvents.src,
   imageAlt: guideImages.seasonalEvents.alt,
   publishedAt: "2026-06-04",
-  updatedAt: "2026-06-23",
+  updatedAt: "2026-12-08",
   relatedSlugs: [
     "first-timers-guide-pompano-beach",
     "best-free-things-to-do",
@@ -35,6 +35,14 @@ export const seasonalEventsGuide: Guide = {
     },
   ],
   content: [
+    {
+      type: "section",
+      heading: "December 11, 2026: Holiday Boat Parade and bridge closures",
+      paragraphs: [
+        "The Pompano Beach Holiday Boat Parade starts at 6 p.m. Friday, December 11. The [[City’s holiday event notice|https://www.pompanobeachfl.gov/blog/tis-the-season-2]] has parade and livestream details.",
+        "From 6:30 to 9:30 p.m. that evening, the East Atlantic Boulevard, NE 14th Street, and East Hillsboro Boulevard bridges are scheduled to stay raised for boat traffic. Drivers should plan to cross before or after that window. See the [[U.S. Coast Guard notice, page 27|https://navcen.uscg.gov/sites/default/files/pdf/lnms/lnm07482026.pdf#page=27]].",
+      ],
+    },
     {
       type: "section",
       heading: "How seasons shape Pompano Beach",
