@@ -39,7 +39,7 @@ export const seasonalEventsGuide: Guide = {
       type: "section",
       heading: "Holiday Boat Parade: A local’s guide to Friday, December 11, 2026",
       paragraphs: [
-        "There’s nothing quite like a Pompano holiday night on the Intracoastal. The boats trade their usual running lights for strings of color, and half the fun is guessing what the next crew dreamed up. The parade starts at 6 p.m. on Friday, December 11. If you’re going with family or meeting friends, pick your viewing spot first, then work backward from where you’ll park.",
+        "There’s nothing quite like a Pompano holiday night on the Intracoastal. The boats dress up in strings of color, and half the fun is guessing what the next crew dreamed up. The parade starts at 6 p.m. on Friday, December 11. If you’re going with family or meeting friends, pick your viewing spot first, then work backward from where you’ll park.",
       ],
     },
     {
