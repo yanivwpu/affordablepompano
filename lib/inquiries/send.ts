@@ -5,10 +5,22 @@ import type { InquiryPayload } from "./types";
 const DEFAULT_FROM = "Affordable Pompano <forms@affordablepompano.com>";
 const DEFAULT_TO = "hello@affordablepompano.com";
 
+type InquiryDeliveryFailure =
+  | "missing_configuration"
+  | "provider_rejected"
+  | "provider_exception";
+
+export class InquiryDeliveryError extends Error {
+  constructor(readonly category: InquiryDeliveryFailure) {
+    super(category);
+    this.name = "InquiryDeliveryError";
+  }
+}
+
 function requireApiKey(): string {
   const value = process.env.RESEND_API_KEY?.trim();
   if (!value) {
-    throw new Error("Missing environment variable: RESEND_API_KEY");
+    throw new InquiryDeliveryError("missing_configuration");
   }
   return value;
 }
@@ -143,22 +155,21 @@ export async function sendInquiryEmail(payload: InquiryPayload): Promise<void> {
   const resend = new Resend(apiKey);
   const { subject, html, text } = buildEmail(payload);
 
-  const result = await resend.emails.send({
-    from,
-    to: [to],
-    replyTo: payload.email,
-    subject,
-    html,
-    text,
-  });
+  let result;
+  try {
+    result = await resend.emails.send({
+      from,
+      to: [to],
+      replyTo: payload.email,
+      subject,
+      html,
+      text,
+    });
+  } catch {
+    throw new InquiryDeliveryError("provider_exception");
+  }
 
   if (result.error) {
-    console.error("[inquiries] Resend delivery failed", {
-      formType: payload.type,
-      name: payload.name,
-      email: payload.email,
-      resendError: result.error,
-    });
-    throw new Error("Resend delivery failed");
+    throw new InquiryDeliveryError("provider_rejected");
   }
 }
