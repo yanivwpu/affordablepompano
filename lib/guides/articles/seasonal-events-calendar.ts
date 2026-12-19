@@ -11,7 +11,7 @@ export const seasonalEventsGuide: Guide = {
   image: guideImages.seasonalEvents.src,
   imageAlt: guideImages.seasonalEvents.alt,
   publishedAt: "2026-06-04",
-  updatedAt: "2026-12-08",
+  updatedAt: "2026-12-19",
   relatedSlugs: [
     "first-timers-guide-pompano-beach",
     "best-free-things-to-do",
@@ -37,27 +37,45 @@ export const seasonalEventsGuide: Guide = {
   content: [
     {
       type: "section",
-      heading: "Holiday Boat Parade: A local’s guide to Friday, December 11, 2026",
+      heading: "January 8, 2027: Old Town Untapped",
       paragraphs: [
-        "There’s nothing quite like a Pompano holiday night on the Intracoastal. The boats dress up in strings of color, and half the fun is guessing what the next crew dreamed up. The parade starts at 6 p.m. on Friday, December 11. If you’re going with family or meeting friends, pick your viewing spot first, then work backward from where you’ll park.",
+        "Spend Friday evening downtown with live music, local art and food trucks. This free block party runs from 6 to 10 p.m. near Bailey Contemporary Arts Center, 41 NE 1st Street. See the [[organizer’s event and parking map|https://www.pompanobeacharts.org/events/untapped]] before you head out.",
       ],
     },
     {
       type: "section",
-      heading: "The traffic heads-up: Three bridges stay raised",
+      heading: "January 16–17, 2027: Nautical Flea Market",
       paragraphs: [
-        "The East Atlantic Boulevard, NE 14th Street, and East Hillsboro Boulevard bridges are scheduled to stay raised from 6:30 to 9:30 p.m. that evening. If your plans are across the Intracoastal, cross early or leave the drive until after the window. If you’re just heading to dinner, choosing somewhere on your side of the water may save you a long wait. See the [[U.S. Coast Guard notice, page 27|https://navcen.uscg.gov/sites/default/files/pdf/lnms/lnm07482026.pdf#page=27]].",
+        "Browse boating gear, coastal artwork and finds from local vendors at Pompano Beach Community Park, 820 NE 18th Avenue. Hours are 8 a.m. to 5 p.m. Saturday and 9 a.m. to 3 p.m. Sunday. Check [[Pompano Beach Parks and Recreation|https://parks.pompanobeachfl.gov/events/nautical-flea-market]] for updates.",
       ],
     },
     {
       type: "section",
-      heading: "Where to park, and what not to count on",
+      heading: "January 18, 2027: Dr. Martin Luther King Jr. Parade and Celebration",
       paragraphs: [
-        "Want a spot by the water? The [[City is setting up bleachers at Alsdorf Park|https://cms.pompanobeachfl.gov/press-release/pompano-beach-holiday-boat-parade-celebrates-64-years-with-a-patriotic-salute-to-america-a-party-in-the-u-s-a-to-illuminate-the-intracoastal-waterway]] (2901 NE 14th Street). Come from the mainland and check posted parking signs. The pier garage is on the other side of the 14th Street bridge, which stays raised from 6:30 to 9:30 p.m.",
-        "If you’re spending the evening near Fisher Family Pier, the paid Pier Parking Garage is at 3460 NE 3rd Street. The Oceanside lot and designated metered street spaces are other beach-area options. Arrive early and check posted signs and rates. The former Beach Parking Lot near Atlantic Boulevard and A1A is permanently closed. These are beach parking options, not designated parade-viewing lots.",
-        "For a regular weekend pier visit, park free at City Hall (100 W Atlantic Boulevard) or the Old Town lot (NE 2nd Street and NE 2nd Avenue) and request the Fishing Village Shuttle through Ride Circuit. Check the [[City’s Circuit page|https://www.pompanobeachfl.gov/residents/pompano-circuit]] before relying on it Friday night: its regular schedule isn’t confirmation of parade-night routing. Our [[Parking & Pier Access Tips|/guides/parking-pier-access-tips]] has the details.",
-        "Coming in from out of town? Make a weekend of it. Browse [[short-term vacation rentals in Pompano Beach|/homes#vacation-stays]] for a place to stay while you’re here.",
-        "Rather skip the traffic? Make a night of it at home and watch the livestream. The [[City’s parade announcement|https://www.pompanobeachfl.gov/blog/a-party-in-the-u-s-a-lights-up-the-intracoastal]] has viewing and livestream details.",
+        "The free parade starts at 9 a.m. at Blanche Ely High School, 1201 NW 6th Avenue. The celebration at Mitchell Moore Park follows and runs until 5:30 p.m. Check the [[City’s event page|https://www.pompanobeachfl.gov/events/dr-martin-luther-king-jr-parade]] for the latest day-of details.",
+      ],
+    },
+    {
+      type: "section",
+      heading: "April 10, 2027: Jazz Fest Pompano Beach",
+      paragraphs: [
+        "Save Saturday, April 10 for Jazz Fest at the Pompano Beach Amphitheater (The AMP), its new venue. Check [[Pompano Beach Arts|https://www.pompanobeacharts.org/events/jazz-fest]] for ticket information and lineup updates.",
+      ],
+    },
+    {
+      type: "section",
+      heading: "Parking and places to stay",
+      paragraphs: [
+        "If your plans include Fisher Family Pier, the paid Pier Parking Garage is at 3460 NE 3rd Street. The Oceanside lot and designated metered street spaces are other beach-area options. Follow posted signs and check rates when you arrive. See our [[Parking & Pier Access Tips|/guides/parking-pier-access-tips]] for more options, and check the event organizer for parking or closures at your venue.",
+        "Coming from out of town? Browse [[short-term vacation rentals in Pompano Beach|/homes#vacation-stays]] if you’d like to make a weekend of it.",
+      ],
+    },
+    {
+      type: "section",
+      heading: "From the archive: December 11, 2026 Holiday Boat Parade",
+      paragraphs: [
+        "The 2026 parade lit up the Intracoastal on December 11. Bleachers at Alsdorf Park and the temporary bridge schedule were specific to that night and are not current travel advice. See the [[City’s 2026 parade announcement|https://www.pompanobeachfl.gov/blog/a-party-in-the-u-s-a-lights-up-the-intracoastal]] for the event record.",
       ],
     },
     {
