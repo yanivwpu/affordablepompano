@@ -1,4 +1,4 @@
-import { sendInquiryEmail } from "@/lib/inquiries/send";
+import { InquiryDeliveryError, sendInquiryEmail } from "@/lib/inquiries/send";
 import { checkInquiryRateLimit } from "@/lib/inquiries/rateLimit";
 import {
   INQUIRY_ERROR_MESSAGE,
@@ -66,9 +66,9 @@ export async function POST(request: Request) {
     } catch (error) {
       console.error("[inquiries] send failed", {
         formType: validated.payload.type,
-        name: validated.payload.name,
-        email: validated.payload.email,
-        error: error instanceof Error ? error.message : "unknown",
+        category: error instanceof InquiryDeliveryError
+          ? error.category
+          : "unexpected_delivery_failure",
       });
       return NextResponse.json(
         { ok: false, error: INQUIRY_ERROR_MESSAGE },
@@ -80,10 +80,8 @@ export async function POST(request: Request) {
       ok: true,
       message: INQUIRY_SUCCESS_MESSAGE,
     });
-  } catch (error) {
-    console.error("[inquiries] unexpected error", {
-      error: error instanceof Error ? error.message : "unknown",
-    });
+  } catch {
+    console.error("[inquiries] unexpected error", { category: "unexpected_request_failure" });
     return NextResponse.json(
       { ok: false, error: INQUIRY_ERROR_MESSAGE },
       { status: 500 },
